@@ -1,0 +1,492 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum BlockType {
+  TEXT
+  MULTILINE
+  RICHTEXT
+  IMAGE
+  BUTTON
+  BADGE
+  JSON
+}
+
+enum NavLocation {
+  HEADER
+  FOOTER
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  ARCHIVED
+}
+
+enum StorageDriver {
+  LOCAL
+  AZURE_BLOB
+}
+
+enum MediaCategory {
+  PROFILE
+  BLOG
+  HOBBY
+  CERTIFICATE
+  DOCUMENT
+  PROJECT
+  GENERATED
+  GENERAL
+}
+
+enum ProjectDemoType {
+  NONE
+  DASHBOARD
+  CHART
+  TABLE
+  CUSTOM_EMBED
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         String    @default("ADMIN")
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  revisions ContentRevision[]
+
+  @@index([email])
+}
+
+model SiteSettings {
+  id                String   @id @default(cuid())
+  siteKey           String   @unique @default("default")
+  siteTitle         String
+  metaDescription   String   @db.Text
+  personalName      String   @default("")
+  designation       String
+  copyrightText     String   @default("")
+  footerSummary     String   @default("") @db.Text
+  contactEmail      String   @default("")
+  contactLocation   String   @default("")
+  githubUsername    String   @default("")
+  ogImageId         String?
+  ogImage           MediaAsset? @relation("SiteOgImage", fields: [ogImageId], references: [id], onDelete: SetNull)
+  sectionVisibility Json     @default("{}")
+  designConfig      Json     @default("{}")
+  seoConfig         Json     @default("{}")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model NavigationItem {
+  id         String      @id @default(cuid())
+  location   NavLocation @default(HEADER)
+  label      String
+  path       String
+  isExternal Boolean     @default(false)
+  isVisible  Boolean     @default(true)
+  order      Int         @default(0)
+  pageId     String?
+  page       SitePage?   @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([location, order])
+}
+
+model SitePage {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  title           String
+  metaTitle       String        @default("")
+  metaDescription String        @default("") @db.Text
+  status          PublishStatus @default(PUBLISHED)
+  isVisible       Boolean       @default(true)
+  order           Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  sections        ContentSection[]
+  navigationItems NavigationItem[]
+
+  @@index([slug])
+}
+
+model ContentSection {
+  id        String        @id @default(cuid())
+  pageId    String
+  page      SitePage      @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  key       String
+  title     String        @default("")
+  subtitle  String        @default("") @db.Text
+  status    PublishStatus @default(PUBLISHED)
+  isVisible Boolean       @default(true)
+  order     Int           @default(0)
+  metadata  Json          @default("{}")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  blocks ContentBlock[]
+
+  @@unique([pageId, key])
+  @@index([pageId, order])
+}
+
+model ContentBlock {
+  id           String        @id @default(cuid())
+  sectionId    String
+  section      ContentSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  key          String
+  label        String        @default("")
+  blockType    BlockType     @default(TEXT)
+  content      String        @default("") @db.Text
+  draftContent String?       @db.Text
+  status       PublishStatus @default(PUBLISHED)
+  isVisible    Boolean       @default(true)
+  order        Int           @default(0)
+  metadata     Json          @default("{}")
+  mediaAssetId String?
+  mediaAsset   MediaAsset?   @relation("BlockMediaAsset", fields: [mediaAssetId], references: [id], onDelete: SetNull)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([sectionId, key])
+  @@index([sectionId, order])
+}
+
+model PersonalInformation {
+  id                 String      @id @default(cuid())
+  profileKey         String      @unique @default("primary")
+  fullName           String      @default("")
+  designation        String
+  headline           String      @default("") @db.Text
+  shortBio           String      @default("") @db.Text
+  longBio            String      @default("") @db.Text
+  availabilityStatus String      @default("")
+  isAvailable        Boolean     @default(true)
+  location           String      @default("")
+  email              String      @default("")
+  specializations    Json        @default("[]")
+  highlights         Json        @default("[]")
+  profileImageId     String?
+  profileImage       MediaAsset? @relation("PersonalProfileImage", fields: [profileImageId], references: [id], onDelete: SetNull)
+  heroImageId        String?
+  heroImage          MediaAsset? @relation("PersonalHeroImage", fields: [heroImageId], references: [id], onDelete: SetNull)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+}
+
+model Experience {
+  id               String        @id @default(cuid())
+  companyName      String
+  designation      String
+  employmentType   String        @default("")
+  location         String        @default("")
+  startDate        DateTime
+  endDate          DateTime?
+  isCurrent        Boolean       @default(false)
+  roleDescription  String        @default("") @db.Text
+  responsibilities Json          @default("[]")
+  technologies     Json          @default("[]")
+  keyContributions Json          @default("[]")
+  achievements     Json          @default("[]")
+  status           PublishStatus @default(DRAFT)
+  order            Int           @default(0)
+  deletedAt        DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+model SkillCategory {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String   @default("") @db.Text
+  isVisible   Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  skills Skill[]
+
+  @@index([order])
+}
+
+model Skill {
+  id              String        @id @default(cuid())
+  categoryId      String
+  category        SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name            String
+  description     String        @default("") @db.Text
+  experienceLevel String?
+  iconName        String        @default("")
+  logoAssetId     String?
+  logoAsset       MediaAsset?   @relation("SkillLogoAsset", fields: [logoAssetId], references: [id], onDelete: SetNull)
+  isVisible       Boolean       @default(true)
+  order           Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@unique([categoryId, name])
+  @@index([categoryId, order])
+}
+
+model Education {
+  id                  String        @id @default(cuid())
+  degree              String
+  institution         String
+  specialization      String        @default("")
+  startYear           Int
+  graduationYear      Int?
+  isOngoing           Boolean       @default(false)
+  description         String        @default("") @db.Text
+  academicAchievements Json         @default("[]")
+  documentAssetId     String?
+  documentAsset       MediaAsset?   @relation("EducationDocumentAsset", fields: [documentAssetId], references: [id], onDelete: SetNull)
+  status              PublishStatus @default(DRAFT)
+  order               Int           @default(0)
+  deletedAt           DateTime?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+model Certification {
+  id                  String        @id @default(cuid())
+  name                String
+  issuingOrganization String
+  completionDate      DateTime?
+  credentialId        String        @default("")
+  verificationUrl     String        @default("")
+  courseDetails       String        @default("") @db.Text
+  category            String        @default("")
+  mediaAssetId        String?
+  mediaAsset          MediaAsset?   @relation("CertificationMediaAsset", fields: [mediaAssetId], references: [id], onDelete: SetNull)
+  status              PublishStatus @default(DRAFT)
+  order               Int           @default(0)
+  deletedAt           DateTime?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+model Achievement {
+  id               String        @id @default(cuid())
+  title            String
+  category         String        @default("")
+  issuerOrContext  String        @default("")
+  achievedDate     DateTime?
+  summary          String        @default("") @db.Text
+  measurableImpact String        @default("") @db.Text
+  verificationUrl  String        @default("")
+  status           PublishStatus @default(DRAFT)
+  order            Int           @default(0)
+  deletedAt        DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([status, order])
+  @@index([deletedAt])
+}
+
+model Project {
+  id                String          @id @default(cuid())
+  title             String
+  slug              String          @unique
+  subtitle          String          @default("")
+  summary           String          @default("") @db.Text
+  category          String          @default("")
+  technologies      Json            @default("[]")
+  caseStudy         String          @default("") @db.Text
+  architectureNotes String          @default("") @db.Text
+  technicalDocs     String          @default("") @db.Text
+  demoType          ProjectDemoType @default(NONE)
+  demoConfig        Json            @default("{}")
+  coverImageId      String?
+  coverImage        MediaAsset?     @relation("ProjectCoverImage", fields: [coverImageId], references: [id], onDelete: SetNull)
+  galleryAssetIds   Json            @default("[]")
+  repositoryUrl     String          @default("")
+  liveUrl           String          @default("")
+  isFeatured        Boolean         @default(false)
+  status            PublishStatus   @default(DRAFT)
+  order             Int             @default(0)
+  deletedAt         DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([status, order])
+  @@index([slug])
+  @@index([deletedAt])
+}
+
+model BlogCategory {
+  id          String     @id @default(cuid())
+  name        String     @unique
+  slug        String     @unique
+  description String     @default("") @db.Text
+  order       Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  posts BlogPost[]
+
+  @@index([order])
+}
+
+model BlogPost {
+  id              String        @id @default(cuid())
+  categoryId      String?
+  category        BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  title           String
+  slug            String        @unique
+  subtitle        String        @default("")
+  content         String        @default("") @db.Text
+  tags            Json          @default("[]")
+  featuredImageId String?
+  featuredImage   MediaAsset?   @relation("BlogFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  publishedAt     DateTime?
+  status          PublishStatus @default(DRAFT)
+  seoTitle        String        @default("")
+  seoDescription  String        @default("") @db.Text
+  deletedAt       DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([slug])
+  @@index([deletedAt])
+}
+
+model Hobby {
+  id           String        @id @default(cuid())
+  title        String
+  category     String        @default("")
+  description  String        @default("") @db.Text
+  mediaAssetId String?
+  mediaAsset   MediaAsset?   @relation("HobbyMediaAsset", fields: [mediaAssetId], references: [id], onDelete: SetNull)
+  isVisible    Boolean       @default(true)
+  status       PublishStatus @default(PUBLISHED)
+  order        Int           @default(0)
+  deletedAt    DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([isVisible, order])
+  @@index([deletedAt])
+}
+
+model SocialLink {
+  id        String   @id @default(cuid())
+  platform  String
+  label     String
+  url       String   @default("")
+  iconName  String   @default("")
+  isVisible Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isVisible, order])
+}
+
+model MediaAsset {
+  id           String        @id @default(cuid())
+  fileName     String
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  storageKey   String        @unique
+  url          String
+  driver       StorageDriver @default(LOCAL)
+  category     MediaCategory @default(GENERAL)
+  altText      String        @default("")
+  caption      String        @default("") @db.Text
+  width        Int?
+  height       Int?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  siteOgImages         SiteSettings[]        @relation("SiteOgImage")
+  contentBlocks        ContentBlock[]        @relation("BlockMediaAsset")
+  personalProfileImgs  PersonalInformation[] @relation("PersonalProfileImage")
+  personalHeroImgs     PersonalInformation[] @relation("PersonalHeroImage")
+  skillLogos           Skill[]               @relation("SkillLogoAsset")
+  educationDocuments   Education[]           @relation("EducationDocumentAsset")
+  certificationAssets  Certification[]       @relation("CertificationMediaAsset")
+  projectCovers        Project[]             @relation("ProjectCoverImage")
+  blogFeaturedImages   BlogPost[]            @relation("BlogFeaturedImage")
+  hobbyAssets          Hobby[]               @relation("HobbyMediaAsset")
+
+  @@index([category, createdAt])
+}
+
+model ResumeFile {
+  id            String        @id @default(cuid())
+  title         String
+  fileName      String
+  originalName  String
+  mimeType      String
+  sizeBytes     Int
+  storageKey    String        @unique
+  url           String
+  driver        StorageDriver @default(LOCAL)
+  isActive      Boolean       @default(false)
+  downloadCount Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([isActive])
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String        @db.Text
+  status    MessageStatus @default(UNREAD)
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model ContentRevision {
+  id           String     @id @default(cuid())
+  entityType   String
+  entityId     String
+  action       String
+  summary      String     @default("")
+  previousData Json?
+  newData      Json?
+  adminId      String?
+  admin        AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  createdAt    DateTime   @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

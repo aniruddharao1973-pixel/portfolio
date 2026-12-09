@@ -1,0 +1,171 @@
+import { useSite } from '../../context/SiteContext.jsx';
+import { usePageContent } from '../../hooks/usePageContent.js';
+import { SectionHeader } from '../../components/common/SectionHeader.jsx';
+import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
+import { EditableImage } from '../../components/cms/EditableImage.jsx';
+import { EditableProfileField } from '../../components/cms/EditableProfileField.jsx';
+import { profileApi } from '../../services/api.js';
+import { useToast } from '../../context/ToastContext.jsx';
+
+export function AboutPage() {
+  const { profile, setProfile, isEditMode } = useSite();
+  const { getBlock, updateBlockState, loading } = usePageContent('about');
+  const toast = useToast();
+
+  const eyebrow = getBlock('header', 'eyebrow', 'PROFILE & PHILOSOPHY');
+  const heading = getBlock('header', 'heading', 'About Me');
+  const subtitle = getBlock('header', 'subtitle', '');
+
+  const bioHeading = getBlock('narrative', 'biography_heading', 'Professional Biography');
+  const bioBody = getBlock('narrative', 'biography_body', '');
+  const journeyHeading = getBlock('narrative', 'journey_heading', 'Technical Background & Career Journey');
+  const journeyBody = getBlock('narrative', 'journey_body', '');
+  const philHeading = getBlock('narrative', 'philosophy_heading', 'Engineering Philosophy & Problem-Solving Approach');
+  const philBody = getBlock('narrative', 'philosophy_body', '');
+  const aspHeading = getBlock('narrative', 'aspirations_heading', 'Engineering Interests & Career Aspirations');
+  const aspBody = getBlock('narrative', 'aspirations_body', '');
+
+  const specializations = Array.isArray(profile?.specializations) ? profile.specializations : [];
+
+  const handleProfileImage = async (asset) => {
+    try {
+      const res = await profileApi.update({ profileImageId: asset.id });
+      setProfile(res.data);
+      toast.success('Profile image updated');
+    } catch (err) {
+      toast.error(err.message || 'Failed to update profile image');
+    }
+  };
+
+  const handleClearProfileImage = async () => {
+    try {
+      const res = await profileApi.update({ profileImageId: null });
+      setProfile(res.data);
+      toast.info('Profile image removed');
+    } catch (err) {
+      toast.error(err.message || 'Failed to remove profile image');
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="container-editorial py-20">
+        <p className="text-sm text-muted">Loading profile...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container-editorial py-16 space-y-14">
+      <SectionHeader
+        eyebrowBlock={eyebrow}
+        headingBlock={heading}
+        subtitleBlock={subtitle}
+        onBlockUpdated={updateBlockState}
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
+          {(profile?.profileImage || isEditMode) && (
+            <div className="bento-tile p-3">
+              <div className="aspect-[4/3]">
+                <EditableImage
+                  asset={profile?.profileImage}
+                  category="PROFILE"
+                  label="Profile Photo"
+                  className="w-full h-full"
+                  imgClassName="w-full h-full object-cover rounded-[20px]"
+                  onSelectAsset={handleProfileImage}
+                  onClearAsset={profile?.profileImage ? handleClearProfileImage : null}
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="bento-tile p-7 space-y-5">
+            <p className="eyebrow-label">Identity &amp; Focus</p>
+            {(profile?.fullName || isEditMode) && (
+              <div>
+                <p className="text-xs text-subtle">Name</p>
+                <p className="font-display font-semibold text-lg text-ink">
+                  <EditableProfileField
+                    field="fullName"
+                    label="Personal Name"
+                    value={profile?.fullName || ''}
+                    placeholder="[Add Personal Name]"
+                  />
+                </p>
+              </div>
+            )}
+
+            <div>
+              <p className="text-xs text-subtle">Designation</p>
+              <p className="text-sm font-medium text-ink mt-0.5">
+                <EditableProfileField
+                  field="designation"
+                  label="Designation"
+                  value={profile?.designation || ''}
+                />
+              </p>
+            </div>
+
+            {(profile?.location || isEditMode) && (
+              <div>
+                <p className="text-xs text-subtle">Location</p>
+                <p className="text-sm text-ink mt-0.5">
+                  <EditableProfileField
+                    field="location"
+                    label="Location"
+                    value={profile?.location || ''}
+                    placeholder="[Add Location]"
+                  />
+                </p>
+              </div>
+            )}
+
+            <div className="pt-4 border-t border-black/[0.07] space-y-2.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                Specializations
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {specializations.map((item) => (
+                  <span
+                    key={item}
+                    className="px-3 py-1 bg-white border border-black/[0.05] rounded-full text-xs font-medium text-ink shadow-sm"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div className="lg:col-span-8 space-y-6">
+          {[
+            { heading: bioHeading, body: bioBody },
+            { heading: journeyHeading, body: journeyBody },
+            { heading: philHeading, body: philBody },
+            { heading: aspHeading, body: aspBody },
+          ].map((section, idx) => (
+            <article key={idx} className="arch-card p-7 sm:p-9 space-y-4">
+              <EditableBlock
+                block={section.heading.block}
+                value={section.heading.value}
+                as="h2"
+                className="font-display text-xl sm:text-2xl font-semibold text-ink pb-3 border-b border-black/[0.06]"
+                onUpdated={updateBlockState}
+              />
+              <EditableBlock
+                block={section.body.block}
+                value={section.body.value}
+                richText
+                onUpdated={updateBlockState}
+              />
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
