@@ -6,6 +6,7 @@ import { useSite } from '../../context/SiteContext.jsx';
 import { usePageContent } from '../../hooks/usePageContent.js';
 import { SectionHeader } from '../../components/common/SectionHeader.jsx';
 import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
+import { TiltCard3D } from '../../components/ui/TiltCard3D.jsx';
 
 export function ProjectsPage() {
   const { isEditMode, previewDrafts } = useSite();
@@ -90,11 +91,11 @@ export function ProjectsPage() {
           {projects.map((project) => {
             const techs = Array.isArray(project.technologies) ? project.technologies : [];
             return (
-              <Link
-                key={project.id}
-                to={`/projects/${project.slug}`}
-                className="bento-tile overflow-hidden flex flex-col group"
-              >
+              <TiltCard3D key={project.id} className="group">
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="bento-tile overflow-hidden flex flex-col h-full"
+                >
                 {project.coverImage?.url && (
                   <div className="aspect-video bg-white border-b border-black/[0.05] overflow-hidden">
                     <img
@@ -140,7 +141,8 @@ export function ProjectsPage() {
                     </span>
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </TiltCard3D>
             );
           })}
         </div>

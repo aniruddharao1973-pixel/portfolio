@@ -20,6 +20,7 @@ import { AdminEditBar } from '../components/cms/AdminEditBar.jsx';
 import { EditableNavItem } from '../components/cms/EditableNavItem.jsx';
 import { EditableBlock } from '../components/cms/EditableBlock.jsx';
 import { EditableProfileField } from '../components/cms/EditableProfileField.jsx';
+import { FloatingDock } from '../components/ui/FloatingDock.jsx';
 
 function SocialIcon({ iconName }) {
   const key = (iconName || '').toLowerCase();
@@ -208,7 +209,7 @@ export function PublicLayout() {
 
       {/* Redesigned Apple.in / Google Products Light Footer */}
       <footer className="bg-structural border-t border-black/[0.06] mt-24 text-ink">
-        <div className="container-editorial pt-12 pb-10 space-y-14">
+        <div className="container-editorial pt-12 pb-24 md:pb-28 space-y-14">
           {/* Elevated Pre-Footer Showcase Bento Card */}
           <div className="relative overflow-hidden bg-white rounded-[32px] border border-black/[0.06] shadow-bento p-8 sm:p-12">
             <div
@@ -428,6 +429,7 @@ export function PublicLayout() {
           </div>
         </div>
       </footer>
+      <FloatingDock />
     </div>
   );
 }

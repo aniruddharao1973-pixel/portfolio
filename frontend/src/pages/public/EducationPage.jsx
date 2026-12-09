@@ -5,6 +5,7 @@ import { useSite } from '../../context/SiteContext.jsx';
 import { usePageContent } from '../../hooks/usePageContent.js';
 import { SectionHeader } from '../../components/common/SectionHeader.jsx';
 import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
+import { TracingBeam } from '../../components/ui/TracingBeam.jsx';
 
 export function EducationPage() {
   const { isEditMode, previewDrafts } = useSite();
@@ -60,8 +61,9 @@ export function EducationPage() {
           />
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {items.map((edu) => {
+        <TracingBeam>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {items.map((edu) => {
             const achievements = Array.isArray(edu.academicAchievements)
               ? edu.academicAchievements
               : [];
@@ -110,7 +112,8 @@ export function EducationPage() {
               </article>
             );
           })}
-        </div>
+          </div>
+        </TracingBeam>
       )}
     </div>
   );

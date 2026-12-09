@@ -5,6 +5,7 @@ import { useSite } from '../../context/SiteContext.jsx';
 import { usePageContent } from '../../hooks/usePageContent.js';
 import { SectionHeader } from '../../components/common/SectionHeader.jsx';
 import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
+import { TracingBeam } from '../../components/ui/TracingBeam.jsx';
 
 function formatPeriod(startDate, endDate, isCurrent) {
   const fmt = (d) =>
@@ -66,8 +67,9 @@ export function ExperiencePage() {
           />
         </div>
       ) : (
-        <div className="space-y-6">
-          {items.map((exp) => {
+        <TracingBeam>
+          <div className="space-y-6">
+            {items.map((exp) => {
             const responsibilities = Array.isArray(exp.responsibilities) ? exp.responsibilities : [];
             const contributions = Array.isArray(exp.keyContributions) ? exp.keyContributions : [];
             const achievements = Array.isArray(exp.achievements) ? exp.achievements : [];
@@ -158,7 +160,8 @@ export function ExperiencePage() {
               </article>
             );
           })}
-        </div>
+          </div>
+        </TracingBeam>
       )}
     </div>
   );

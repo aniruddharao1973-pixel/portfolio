@@ -6,6 +6,7 @@ import { useSite } from '../../context/SiteContext.jsx';
 import { usePageContent } from '../../hooks/usePageContent.js';
 import { SectionHeader } from '../../components/common/SectionHeader.jsx';
 import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
+import { TiltCard3D } from '../../components/ui/TiltCard3D.jsx';
 
 export function BlogPage() {
   const { isEditMode, previewDrafts } = useSite();
@@ -140,11 +141,11 @@ export function BlogPage() {
         <div className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
-              <Link
-                key={post.id}
-                to={`/blog/${post.slug}`}
-                className="bento-tile overflow-hidden flex flex-col group"
-              >
+              <TiltCard3D key={post.id} className="group">
+                <Link
+                  to={`/blog/${post.slug}`}
+                  className="bento-tile overflow-hidden flex flex-col h-full"
+                >
                 {post.featuredImage?.url && (
                   <div className="aspect-video bg-white border-b border-black/[0.05] overflow-hidden">
                     <img
@@ -185,7 +186,8 @@ export function BlogPage() {
                     </span>
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </TiltCard3D>
             ))}
           </div>
 

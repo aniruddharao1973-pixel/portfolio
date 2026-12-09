@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Mail, MapPin, Send, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { Mail, MapPin, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { contactApi } from '../../services/api.js';
 import { useSite } from '../../context/SiteContext.jsx';
 import { usePageContent } from '../../hooks/usePageContent.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { SectionHeader } from '../../components/common/SectionHeader.jsx';
 import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
+import { StatefulButton } from '../../components/ui/StatefulButton.jsx';
 
 export function ContactPage() {
   const { profile, settings, socialLinks } = useSite();
@@ -27,6 +28,7 @@ export function ContactPage() {
   });
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [buttonStatus, setButtonStatus] = useState('idle');
 
   const email = profile?.email || settings?.contactEmail || '';
   const location = profile?.location || settings?.contactLocation || '';
@@ -35,12 +37,16 @@ export function ContactPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setButtonStatus('loading');
     try {
       await contactApi.submit(form);
       setSent(true);
+      setButtonStatus('success');
       setForm({ name: '', email: '', subject: '', message: '', website: '' });
       toast.success('Enquiry submitted and recorded successfully.');
+      setTimeout(() => setButtonStatus('idle'), 3500);
     } catch (err) {
+      setButtonStatus('idle');
       toast.error(err.message || 'Unable to send enquiry.');
     } finally {
       setSubmitting(false);
@@ -209,10 +215,13 @@ export function ContactPage() {
                 />
               </div>
 
-              <button type="submit" disabled={submitting} className="arch-btn-primary">
-                <Send className="w-4 h-4" />
-                <span>{submitting ? 'Sending...' : submitLabel.value}</span>
-              </button>
+              <StatefulButton
+                status={buttonStatus}
+                idleLabel={submitLabel.value || 'Send Enquiry'}
+                loadingLabel="Sending..."
+                successLabel="Enquiry Sent"
+                disabled={submitting}
+              />
             </form>
           </div>
         </div>
