@@ -1,4 +1,5 @@
 import { EditableBlock } from '../cms/EditableBlock.jsx';
+import { DotGridBackground } from '../ui/DotGridBackground.jsx';
 
 export function SectionHeader({
   eyebrowBlock,
@@ -10,10 +11,11 @@ export function SectionHeader({
 }) {
   return (
     <div
-      className={`space-y-4 pb-10 border-b border-black/[0.06] ${
-        centered ? 'text-center max-w-3xl mx-auto' : 'max-w-3xl'
+      className={`relative overflow-hidden rounded-[28px] py-8 px-1 space-y-4 pb-10 border-b border-black/[0.06] ${
+        centered ? 'text-center max-w-3xl mx-auto' : 'max-w-4xl'
       } ${className}`}
     >
+      <DotGridBackground />
       {eyebrowBlock && (
         <span className="inline-block px-3 py-1 rounded-full bg-cobalt/[0.08] text-cobalt">
           <EditableBlock

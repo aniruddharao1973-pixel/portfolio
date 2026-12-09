@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
-  ChevronDown,
   Download,
   Github,
   Linkedin,
@@ -17,6 +16,8 @@ import { ScrollArchitectureShowcase } from '../../components/visuals/ScrollArchi
 import { ScrollRevealStatement } from '../../components/home/ScrollRevealStatement.jsx';
 import { StickyCapabilitiesShowcase } from '../../components/home/StickyCapabilitiesShowcase.jsx';
 import { AppleFeatureCarousel } from '../../components/home/AppleFeatureCarousel.jsx';
+import { FlipWords } from '../../components/ui/FlipWords.jsx';
+import { DotGridBackground } from '../../components/ui/DotGridBackground.jsx';
 import { profileApi } from '../../services/api.js';
 import { useToast } from '../../context/ToastContext.jsx';
 
@@ -81,46 +82,55 @@ export function HomePage() {
 
   return (
     <div className="bg-white">
-      {/* ACT 1 — Full-Viewport Parallax Keynote Hero */}
+      {/* ACT 1 — Focused Above-the-Fold Keynote Hero (Peeks into Console Below) */}
       <section
         ref={heroRef}
-        className="hero-ambient-glow min-h-[calc(100vh-4rem)] flex flex-col justify-between py-12 sm:py-16"
+        className="relative hero-ambient-glow pt-12 sm:pt-16 pb-6 sm:pb-10"
       >
-        <div className="container-editorial my-auto">
+        <DotGridBackground className="opacity-85" />
+        <div className="container-editorial relative z-10">
           <motion.div
             style={
               prefersReducedMotion
                 ? undefined
                 : { y: heroY, scale: heroScale, opacity: heroOpacity }
             }
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-4xl mx-auto text-center space-y-6"
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-4xl mx-auto text-center space-y-5"
           >
+            {/* Single Clean Status Pill (eyebrow stays editable in Edit Mode) */}
             <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <span className="px-3.5 py-1 rounded-full bg-structural border border-black/[0.06]">
-                <EditableBlock
-                  block={eyebrow.block}
-                  value={eyebrow.value}
-                  as="span"
-                  className="eyebrow-label"
-                  onUpdated={updateBlockState}
-                />
-              </span>
-
               {(profile?.availabilityStatus || isEditMode) && (
-                <span className="inline-flex items-center gap-2 px-3.5 py-1 bg-white border border-black/[0.07] rounded-full text-xs font-medium text-ink shadow-sm">
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      profile?.isAvailable !== false ? 'bg-emerald' : 'bg-ochre'
-                    }`}
-                  />
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/90 backdrop-blur-md border border-black/[0.08] rounded-full text-xs font-medium text-ink shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+                  <span className="relative flex h-2 w-2">
+                    {profile?.isAvailable !== false && (
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-60" />
+                    )}
+                    <span
+                      className={`relative inline-flex rounded-full h-2 w-2 ${
+                        profile?.isAvailable !== false ? 'bg-emerald' : 'bg-ochre'
+                      }`}
+                    />
+                  </span>
                   <EditableProfileField
                     field="availabilityStatus"
                     label="Availability Status"
                     value={profile?.availabilityStatus || ''}
                     placeholder="[Set Availability Status]"
+                  />
+                </span>
+              )}
+
+              {isEditMode && (
+                <span className="px-3.5 py-1 rounded-full bg-structural border border-black/[0.06]">
+                  <EditableBlock
+                    block={eyebrow.block}
+                    value={eyebrow.value}
+                    as="span"
+                    className="eyebrow-label"
+                    onUpdated={updateBlockState}
                   />
                 </span>
               )}
@@ -137,7 +147,7 @@ export function HomePage() {
               </p>
             )}
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-[72px] font-semibold text-ink leading-[1.03] tracking-[-0.045em]">
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-[68px] font-semibold text-ink leading-[1.14] tracking-[-0.035em] pb-2">
               <EditableProfileField
                 field="designation"
                 label="Professional Designation"
@@ -150,11 +160,18 @@ export function HomePage() {
               value={introLead.value}
               as="p"
               multiline
-              className="text-lg sm:text-2xl text-muted leading-relaxed max-w-2xl mx-auto font-normal"
+              className="text-base sm:text-xl text-muted leading-relaxed max-w-2xl mx-auto font-normal"
               onUpdated={updateBlockState}
             />
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+            {specializations.length > 0 && (
+              <div className="text-sm sm:text-base text-muted flex flex-wrap items-center justify-center gap-1.5">
+                <span>Focused on</span>
+                <FlipWords words={specializations} />
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link to="/projects" className="arch-btn-primary px-7 py-3">
                 <EditableBlock
                   block={primaryCta.block}
@@ -189,7 +206,7 @@ export function HomePage() {
             </div>
 
             {visibleSocials.length > 0 && (
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 {visibleSocials.map((link) => {
                   const iconKey = (link.iconName || link.platform || '').toLowerCase();
                   return (
@@ -212,13 +229,6 @@ export function HomePage() {
               </div>
             )}
           </motion.div>
-        </div>
-
-        <div className="container-editorial flex justify-center pt-6">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-subtle">
-            <span>Scroll to explore the architecture</span>
-            <ChevronDown className="w-4 h-4 animate-bounce text-cobalt" />
-          </div>
         </div>
       </section>
 

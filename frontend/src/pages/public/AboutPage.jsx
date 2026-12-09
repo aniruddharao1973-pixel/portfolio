@@ -4,6 +4,7 @@ import { SectionHeader } from '../../components/common/SectionHeader.jsx';
 import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
 import { EditableImage } from '../../components/cms/EditableImage.jsx';
 import { EditableProfileField } from '../../components/cms/EditableProfileField.jsx';
+import { TracingBeam } from '../../components/ui/TracingBeam.jsx';
 import { profileApi } from '../../services/api.js';
 import { useToast } from '../../context/ToastContext.jsx';
 
@@ -141,29 +142,31 @@ export function AboutPage() {
           </div>
         </aside>
 
-        <div className="lg:col-span-8 space-y-6">
-          {[
-            { heading: bioHeading, body: bioBody },
-            { heading: journeyHeading, body: journeyBody },
-            { heading: philHeading, body: philBody },
-            { heading: aspHeading, body: aspBody },
-          ].map((section, idx) => (
-            <article key={idx} className="arch-card p-7 sm:p-9 space-y-4">
-              <EditableBlock
-                block={section.heading.block}
-                value={section.heading.value}
-                as="h2"
-                className="font-display text-xl sm:text-2xl font-semibold text-ink pb-3 border-b border-black/[0.06]"
-                onUpdated={updateBlockState}
-              />
-              <EditableBlock
-                block={section.body.block}
-                value={section.body.value}
-                richText
-                onUpdated={updateBlockState}
-              />
-            </article>
-          ))}
+        <div className="lg:col-span-8">
+          <TracingBeam className="space-y-6">
+            {[
+              { heading: bioHeading, body: bioBody },
+              { heading: journeyHeading, body: journeyBody },
+              { heading: philHeading, body: philBody },
+              { heading: aspHeading, body: aspBody },
+            ].map((section, idx) => (
+              <article key={idx} className="arch-card p-7 sm:p-9 space-y-4 mb-6 last:mb-0">
+                <EditableBlock
+                  block={section.heading.block}
+                  value={section.heading.value}
+                  as="h2"
+                  className="font-display text-xl sm:text-2xl font-semibold text-ink pb-3 border-b border-black/[0.06]"
+                  onUpdated={updateBlockState}
+                />
+                <EditableBlock
+                  block={section.body.block}
+                  value={section.body.value}
+                  richText
+                  onUpdated={updateBlockState}
+                />
+              </article>
+            ))}
+          </TracingBeam>
         </div>
       </div>
     </div>
