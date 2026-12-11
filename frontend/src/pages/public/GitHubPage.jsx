@@ -12,6 +12,7 @@ import {
 import { githubApi } from '../../services/api.js';
 import { usePageContent } from '../../hooks/usePageContent.js';
 import { SectionHeader } from '../../components/common/SectionHeader.jsx';
+import { GooeyLoader } from '../../components/ui/GooeyLoader.jsx';
 
 export function GitHubPage() {
   const { getBlock, updateBlockState } = usePageContent('github');
@@ -47,10 +48,8 @@ export function GitHubPage() {
       />
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="bento-tile p-6 h-36 animate-pulse" />
-          ))}
+        <div className="py-16 flex items-center justify-center">
+          <GooeyLoader size="sm" label="Loading GitHub activity..." />
         </div>
       ) : error ? (
         <div className="bento-tile p-10 max-w-xl mx-auto text-center space-y-4">
