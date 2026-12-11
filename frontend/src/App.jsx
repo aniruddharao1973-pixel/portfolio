@@ -3,6 +3,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SiteProvider } from './context/SiteContext.jsx';
+import { PageLoader } from './components/ui/PageLoader.jsx';
 
 import { PublicLayout } from './layouts/PublicLayout.jsx';
 import { AdminLayout, ProtectedAdminRoute } from './layouts/AdminLayout.jsx';
@@ -46,6 +47,7 @@ export function App() {
         <AuthProvider>
           <SiteProvider>
             <BrowserRouter>
+              <PageLoader />
               <Routes>
                 <Route element={<PublicLayout />}>
                   <Route path="/" element={<HomePage />} />

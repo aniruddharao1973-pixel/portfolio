@@ -7,6 +7,7 @@ import { usePageContent } from '../../hooks/usePageContent.js';
 import { SectionHeader } from '../../components/common/SectionHeader.jsx';
 import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
 import { TiltCard3D } from '../../components/ui/TiltCard3D.jsx';
+import { GooeyLoader } from '../../components/ui/GooeyLoader.jsx';
 
 export function ProjectsPage() {
   const { isEditMode, previewDrafts } = useSite();
@@ -42,7 +43,9 @@ export function ProjectsPage() {
       />
 
       {loading ? (
-        <p className="text-sm text-muted">Loading projects...</p>
+        <div className="py-16 flex items-center justify-center">
+          <GooeyLoader size="sm" label="Loading projects..." />
+        </div>
       ) : projects.length === 0 ? (
         <div className="bento-tile p-12 sm:p-16 max-w-3xl mx-auto text-center space-y-6">
           <div className="w-14 h-14 rounded-2xl bg-white border border-black/[0.06] shadow-sm flex items-center justify-center mx-auto text-cobalt">

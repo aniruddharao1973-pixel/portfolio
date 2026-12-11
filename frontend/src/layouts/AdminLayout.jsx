@@ -24,6 +24,7 @@ import {
 import { useAuth } from '../context/AuthContext.jsx';
 import { useSite } from '../context/SiteContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import { GooeyLoader } from '../components/ui/GooeyLoader.jsx';
 
 const NAV_LINKS = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -46,8 +47,8 @@ export function ProtectedAdminRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white font-sans text-sm text-muted">
-        Verifying administrator session...
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <GooeyLoader size="md" label="Verifying administrator session..." />
       </div>
     );
   }
