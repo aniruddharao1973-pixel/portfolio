@@ -3,6 +3,32 @@ import { bootstrapAdmin } from './bootstrapAdmin.js';
 
 export const GITHUB_USERNAME = 'aniruddharao1973-pixel';
 export const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
+export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/aniruddh-v-a1610ni';
+export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/itsaniruddh16/';
+
+export const VERIFIED_SOCIAL_LINKS = [
+  {
+    platform: 'GitHub',
+    label: 'GitHub',
+    url: GITHUB_PROFILE_URL,
+    iconName: 'github',
+    order: 1,
+  },
+  {
+    platform: 'LinkedIn',
+    label: 'LinkedIn',
+    url: LINKEDIN_PROFILE_URL,
+    iconName: 'linkedin',
+    order: 2,
+  },
+  {
+    platform: 'Instagram',
+    label: 'Instagram',
+    url: INSTAGRAM_PROFILE_URL,
+    iconName: 'instagram',
+    order: 3,
+  },
+];
 
 export const VERIFIED_SPECIALIZATIONS = [
   'Full-Stack Application Development',
@@ -380,66 +406,6 @@ export const VERIFIED_PROJECTS = [
     `.trim(),
   },
   {
-    slug: 'portofolio',
-    title: 'PORTOFOLIO',
-    subtitle: 'Dynamic Full-Stack Portfolio CMS with Interactive 3D Experience',
-    category: 'Full-Stack Web & 3D CMS',
-    isFeatured: true,
-    status: 'PUBLISHED',
-    order: 5,
-    repositoryUrl: '',
-    liveUrl: '',
-    technologies: [
-      'React.js',
-      'JavaScript',
-      'Vite',
-      'Tailwind CSS',
-      'Three.js',
-      'React Three Fiber',
-      'React Three Drei',
-      'Framer Motion',
-      'Node.js',
-      'Express.js',
-      'REST APIs',
-      'PostgreSQL',
-      'Prisma ORM',
-      'JWT',
-      'Zod',
-      'Microsoft Azure VM',
-      'Nginx',
-      'PM2',
-      'Certbot',
-    ],
-    summary:
-      'A dynamic, database-driven full-stack portfolio CMS featuring an interactive 3D WebGL experience, inline content management, JWT-protected admin workflows, Zod-validated APIs, and production deployment on Microsoft Azure VM.',
-    caseStudy: `
-      <h3>System Overview</h3>
-      <p><strong>PORTOFOLIO</strong> is a complete full-stack content management system and personal engineering showcase. Every page section, project case study, technical skill matrix, and contact enquiry is stored in PostgreSQL and editable through a secure admin dashboard or inline CMS controls.</p>
-      <h3>Key Capabilities</h3>
-      <ul>
-        <li>Interactive 3D architectural viewport built with Three.js, React Three Fiber, and React Three Drei, paired with Framer Motion scroll interactions.</li>
-        <li>Full CMS admin dashboard with JWT authentication, revision tracking, draft/publish workflows, and Zod request validation.</li>
-        <li>Production cloud deployment on a Microsoft Azure VM managed with Nginx reverse proxy, PM2 process supervision, and Certbot SSL/TLS automation.</li>
-      </ul>
-    `.trim(),
-    architectureNotes: `
-      <h3>System Architecture</h3>
-      <ul>
-        <li><strong>Frontend &amp; 3D Layer:</strong> React.js, JavaScript, Vite, Tailwind CSS, Three.js, React Three Fiber, React Three Drei, and Framer Motion.</li>
-        <li><strong>Backend &amp; Security:</strong> Node.js and Express.js REST APIs with JWT cookie/token authentication and Zod input validation.</li>
-        <li><strong>Database &amp; Cloud Infrastructure:</strong> PostgreSQL and Prisma ORM hosted on Microsoft Azure VM with Nginx, PM2, and Certbot HTTPS certificates.</li>
-      </ul>
-    `.trim(),
-    technicalDocs: `
-      <h3>Technical Implementation Highlights</h3>
-      <ul>
-        <li>Modular Prisma schema covering pages, sections, content blocks, projects, skills, media assets, enquiries, and content revisions.</li>
-        <li>Strict Zod schema validation and HTML sanitization across all CMS mutation endpoints.</li>
-        <li>Automated TLS termination via Certbot and Nginx proxying traffic to PM2-managed Node.js processes on Microsoft Azure VM.</li>
-      </ul>
-    `.trim(),
-  },
-  {
     slug: 'facteyes-analytics',
     title: 'FACTEYES ANALYTICS',
     subtitle:
@@ -447,7 +413,7 @@ export const VERIFIED_PROJECTS = [
     category: 'Industrial Analytics & Vision',
     isFeatured: true,
     status: 'PUBLISHED',
-    order: 6,
+    order: 5,
     repositoryUrl: '',
     liveUrl: '',
     technologies: [
@@ -598,38 +564,41 @@ export async function syncPortfolioContent() {
     },
   });
 
-  // 3. Upsert GitHub SocialLink with verified URL
-  const existingGithub = await prisma.socialLink.findFirst({
-    where: {
-      OR: [
-        { platform: { equals: 'GitHub', mode: 'insensitive' } },
-        { iconName: { equals: 'github', mode: 'insensitive' } },
-      ],
-    },
-  });
+  // 3. Upsert verified SocialLinks (GitHub, LinkedIn, Instagram)
+  for (const social of VERIFIED_SOCIAL_LINKS) {
+    const existingSocial = await prisma.socialLink.findFirst({
+      where: {
+        OR: [
+          { platform: { equals: social.platform, mode: 'insensitive' } },
+          { iconName: { equals: social.iconName, mode: 'insensitive' } },
+        ],
+      },
+    });
 
-  if (existingGithub) {
-    await prisma.socialLink.update({
-      where: { id: existingGithub.id },
-      data: {
-        platform: 'GitHub',
-        label: 'GitHub',
-        url: GITHUB_PROFILE_URL,
-        iconName: 'github',
-        isVisible: true,
-      },
-    });
-  } else {
-    await prisma.socialLink.create({
-      data: {
-        platform: 'GitHub',
-        label: 'GitHub',
-        url: GITHUB_PROFILE_URL,
-        iconName: 'github',
-        isVisible: true,
-        order: 1,
-      },
-    });
+    if (existingSocial) {
+      await prisma.socialLink.update({
+        where: { id: existingSocial.id },
+        data: {
+          platform: social.platform,
+          label: social.label,
+          url: social.url,
+          iconName: social.iconName,
+          isVisible: true,
+          order: social.order,
+        },
+      });
+    } else {
+      await prisma.socialLink.create({
+        data: {
+          platform: social.platform,
+          label: social.label,
+          url: social.url,
+          iconName: social.iconName,
+          isVisible: true,
+          order: social.order,
+        },
+      });
+    }
   }
 
   // 4. Replace SkillCategories & Skills with the consolidated 8 verified categories
@@ -692,9 +661,13 @@ export async function syncPortfolioContent() {
     }
   }
 
-  // 5. Remove legacy placeholder slug if replaced by facteyes-analytics, then upsert the 6 verified Projects
+  // 5. Remove legacy/excluded project slugs, then upsert the 5 verified Projects
   await prisma.project.deleteMany({
-    where: { slug: 'industrial-ai-ml-computer-vision-platform' },
+    where: {
+      slug: {
+        in: ['industrial-ai-ml-computer-vision-platform', 'portofolio'],
+      },
+    },
   });
 
   for (const proj of VERIFIED_PROJECTS) {

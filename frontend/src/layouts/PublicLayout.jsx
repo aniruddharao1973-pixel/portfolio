@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Github,
   Linkedin,
+  Instagram,
   Globe,
   Mail,
   MapPin,
@@ -29,6 +30,7 @@ import { EditableNavItem } from '../components/cms/EditableNavItem.jsx';
 import { EditableBlock } from '../components/cms/EditableBlock.jsx';
 import { EditableProfileField } from '../components/cms/EditableProfileField.jsx';
 import { FloatingDock } from '../components/ui/FloatingDock.jsx';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 
 const FALLBACK_HEADER_NAV = [
   { id: 'fb-h-home', label: 'Home', path: '/' },
@@ -58,6 +60,7 @@ function SocialIcon({ iconName }) {
   const key = (iconName || '').toLowerCase();
   if (key.includes('github')) return <Github className="w-4 h-4" />;
   if (key.includes('linkedin')) return <Linkedin className="w-4 h-4" />;
+  if (key.includes('instagram')) return <Instagram className="w-4 h-4" />;
   return <Globe className="w-4 h-4" />;
 }
 
@@ -92,20 +95,8 @@ function resolvePageSurfaceClass(pathname) {
   return 'page-surface-editorial';
 }
 
-function BrandEmblem({ dark = false }) {
-  return (
-    <span
-      className={`w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 shadow-sm ${
-        dark ? 'bg-cobalt text-white' : 'bg-ink text-white'
-      }`}
-    >
-      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 12 12 17 22 12" />
-        <polyline points="2 17 12 22 22 17" />
-      </svg>
-    </span>
-  );
+function BrandEmblem({ size = 'md' }) {
+  return <BrandLogo size={size} />;
 }
 
 export function PublicLayout() {
@@ -193,22 +184,28 @@ export function PublicLayout() {
       {/* Apple.in / Google Products Frosted Glass Header */}
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-2xl border-b border-black/[0.06]">
         <div className="container-editorial h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-            <BrandEmblem />
-            <div className="flex items-center gap-2">
-              <span className="font-display font-semibold text-[15px] tracking-tight text-ink">
-                {displayName ? (
-                  displayName
-                ) : (
-                  <EditableBlock
-                    block={brandMark.block}
-                    value={brandMark.value}
-                    as="span"
-                    onUpdated={refreshSite}
-                  />
-                )}
-              </span>
-              <span className="hidden xl:inline-flex items-center gap-2 text-xs text-muted border-l border-black/[0.1] pl-2.5">
+          <Link to="/" className="flex items-center gap-3 shrink-0 group">
+            <BrandEmblem size="md" />
+            <div className="flex items-center gap-2.5">
+              <div className="flex flex-col leading-none">
+                <span className="font-display font-bold text-[15.5px] tracking-[-0.025em] text-ink group-hover:text-cobalt transition-colors">
+                  {displayName ? (
+                    displayName
+                  ) : (
+                    <EditableBlock
+                      block={brandMark.block}
+                      value={brandMark.value}
+                      as="span"
+                      onUpdated={refreshSite}
+                    />
+                  )}
+                </span>
+                <span className="sm:hidden text-[10.5px] font-medium text-muted mt-0.5">
+                  {brandSubtitle.value}
+                </span>
+              </div>
+              <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-cobalt/15 text-[11px] font-semibold tracking-tight text-cobalt">
+                <span className="w-1.5 h-1.5 rounded-full bg-cobalt/80" />
                 <EditableBlock
                   block={brandSubtitle.block}
                   value={brandSubtitle.value}
@@ -431,29 +428,31 @@ export function PublicLayout() {
                   </div>
                 )}
 
-                <div className="flex items-center gap-2">
-                  {visibleSocials.map((link) => (
-                    <a
-                      key={link.id}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/80 hover:bg-white border border-white/90 text-xs font-medium text-ink hover:text-cobalt shadow-sm transition-colors shrink-0"
-                    >
-                      <SocialIcon iconName={link.iconName || link.platform} />
-                      <span>{link.label}</span>
-                    </a>
-                  ))}
+                {visibleSocials.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {visibleSocials.map((link) => (
+                      <a
+                        key={link.id}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-white/85 hover:bg-white border border-white/90 text-xs font-medium text-ink hover:text-cobalt shadow-sm transition-colors"
+                      >
+                        <SocialIcon iconName={link.iconName || link.platform} />
+                        <span>{link.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
 
-                  <Link
-                    to="/contact"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex-1 arch-btn-primary text-xs py-2.5 shadow-[0_8px_20px_-6px_rgba(0,113,227,0.45)]"
-                  >
-                    <span>{headerCta.value}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+                <Link
+                  to="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full arch-btn-primary text-xs py-2.5 shadow-[0_8px_20px_-6px_rgba(0,113,227,0.45)]"
+                >
+                  <span>{headerCta.value}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
               </motion.div>
             </motion.aside>
           </div>

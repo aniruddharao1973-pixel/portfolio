@@ -38,7 +38,10 @@ export function ProjectsPage() {
     setLoading(true);
     projectsApi
       .list(isEditMode || previewDrafts ? { includeDrafts: 'true' } : {})
-      .then((res) => setProjects(res.data || []))
+      .then((res) => {
+        const list = (res.data || []).filter((p) => p.slug !== 'portofolio');
+        setProjects(list);
+      })
       .catch(() => setProjects([]))
       .finally(() => setLoading(false));
   }, [isEditMode, previewDrafts]);

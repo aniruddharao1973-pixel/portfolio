@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Mail, MapPin, ExternalLink, CheckCircle2, RotateCcw } from 'lucide-react';
+import {
+  Mail,
+  MapPin,
+  ExternalLink,
+  CheckCircle2,
+  RotateCcw,
+  Github,
+  Linkedin,
+  Instagram,
+  Globe,
+} from 'lucide-react';
 import { contactApi } from '../../services/api.js';
 import { useSite } from '../../context/SiteContext.jsx';
 import { usePageContent } from '../../hooks/usePageContent.js';
@@ -12,6 +22,14 @@ import {
   PaperPlaneActionButton,
   PaperPlaneInBoxFlight,
 } from '../../components/ui/PaperPlaneSend.jsx';
+
+function ContactSocialIcon({ iconName }) {
+  const key = (iconName || '').toLowerCase();
+  if (key.includes('github')) return <Github className="w-3.5 h-3.5" />;
+  if (key.includes('linkedin')) return <Linkedin className="w-3.5 h-3.5" />;
+  if (key.includes('instagram')) return <Instagram className="w-3.5 h-3.5" />;
+  return <Globe className="w-3.5 h-3.5" />;
+}
 
 export function ContactPage() {
   const { profile, settings, socialLinks, isEditMode } = useSite();
@@ -170,10 +188,10 @@ export function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <aside className="lg:col-span-5 space-y-6">
           <div className="bento-tile p-7 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between gap-3 pb-4 border-b border-black/[0.06]">
-              <div>
+            <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-black/[0.06]">
+              <div className="min-w-0">
                 <p className="eyebrow-label">CONNECT DIRECTLY</p>
-                <h2 className="font-display text-xl font-semibold text-ink mt-1">
+                <h2 className="font-display text-xl font-semibold text-ink mt-1 whitespace-nowrap">
                   Direct Channels
                 </h2>
               </div>
@@ -229,7 +247,7 @@ export function ContactPage() {
               <div className="flex flex-wrap gap-2">
                 {[
                   'Full-Stack Web Apps',
-                  'Android Development',
+                  'Data Engineering & Analytics',
                   'Enterprise CRM & Systems',
                   'Industrial AI & Vision',
                   'PostgreSQL & Azure VM',
@@ -254,8 +272,9 @@ export function ContactPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-black/[0.08] text-xs font-semibold text-ink hover:text-cobalt hover:border-cobalt/40 shadow-sm transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/[0.08] text-xs font-semibold text-ink hover:text-cobalt hover:border-cobalt/40 shadow-sm transition-colors"
                     >
+                      <ContactSocialIcon iconName={link.iconName || link.platform} />
                       <span>{link.label}</span>
                       <ExternalLink className="w-3 h-3 text-muted" />
                     </a>

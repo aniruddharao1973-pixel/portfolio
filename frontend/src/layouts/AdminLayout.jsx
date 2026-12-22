@@ -27,6 +27,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useSite } from '../context/SiteContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { GooeyLoader } from '../components/ui/GooeyLoader.jsx';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 
 const NAV_GROUPS = [
   {
@@ -119,10 +120,8 @@ export function AdminLayout() {
     <div className="flex flex-col h-full bg-white border-r border-slate-200/80">
       {/* Sidebar Brand Header */}
       <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100 shrink-0">
-        <Link to="/admin" className="flex items-center gap-2.5 min-w-0">
-          <span className="w-8 h-8 rounded-xl bg-ink text-white flex items-center justify-center shadow-sm shrink-0">
-            <Layers className="w-4 h-4" />
-          </span>
+        <Link to="/admin" className="flex items-center gap-2.5 min-w-0 group">
+          <BrandLogo size="sm" />
           <div className="min-w-0">
             <p className="font-display font-semibold text-sm text-ink truncate">Portfolio CMS</p>
             <p className="font-mono text-[10px] uppercase tracking-wider text-cobalt">Studio</p>
