@@ -2,23 +2,22 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useSite } from '../../context/SiteContext.jsx';
-import { IsometricCubeLoader } from './IsometricCubeLoader.jsx';
+import { GooeyLoader } from './GooeyLoader.jsx';
 
-const INITIAL_DISPLAY_MS = 1350;
-const ROUTE_DISPLAY_MS = 700;
+const DISPLAY_DURATION_MS = 2000;
 
 function resolveRouteLabel(pathname, navItems = []) {
   const navMatch = navItems.find((item) => item?.path === pathname && item?.label);
   if (navMatch) return navMatch.label;
 
-  if (pathname === '/') return 'Aniruddha Rao';
-  if (pathname === '/admin/login') return 'Admin Studio';
+  if (pathname === '/') return 'Portfolio';
+  if (pathname === '/admin/login') return 'Admin Login';
   if (pathname.startsWith('/admin')) return 'Admin Dashboard';
   if (pathname.startsWith('/projects/')) return 'Project Case Study';
   if (pathname.startsWith('/blog/')) return 'Technical Article';
 
   const segment = pathname.split('/').filter(Boolean)[0];
-  if (!segment) return 'Aniruddha Rao';
+  if (!segment) return 'Portfolio';
   if (segment.toLowerCase() === 'github') return 'GitHub';
 
   return segment
@@ -31,7 +30,6 @@ export function PageLoader() {
   const { loading, navigation } = useSite();
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
-  const [isFirstLoad, setIsFirstLoad] = useState(true);
   const [transitioning, setTransitioning] = useState(!prefersReducedMotion);
 
   useEffect(() => {
@@ -43,11 +41,9 @@ export function PageLoader() {
     window.scrollTo(0, 0);
     setTransitioning(true);
 
-    const delay = isFirstLoad ? INITIAL_DISPLAY_MS : ROUTE_DISPLAY_MS;
     const timer = setTimeout(() => {
       setTransitioning(false);
-      if (isFirstLoad) setIsFirstLoad(false);
-    }, delay);
+    }, DISPLAY_DURATION_MS);
 
     return () => clearTimeout(timer);
   }, [location.pathname, prefersReducedMotion]);
@@ -69,46 +65,39 @@ export function PageLoader() {
           exit={
             prefersReducedMotion
               ? { opacity: 0 }
-              : { opacity: 0, scale: 1.03, filter: 'blur(6px)' }
+              : { opacity: 0, scale: 1.025, filter: 'blur(8px)' }
           }
-          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] bg-[#F7F9FD]/95 backdrop-blur-2xl flex flex-col items-center justify-center p-6 overflow-hidden"
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] bg-white/95 backdrop-blur-2xl flex flex-col items-center justify-center p-6 overflow-hidden"
         >
-          {/* Soft atmospheric cobalt-indigo radial glow */}
+          {/* Weightless ambient tri-color glow behind dots */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.14]"
           >
-            <div
-              className="w-[460px] h-[460px] rounded-full opacity-55"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(0,113,227,0.16) 0%, rgba(79,70,229,0.08) 45%, rgba(247,249,253,0) 72%)',
-              }}
-            />
+            <div className="relative w-72 h-72">
+              <div className="absolute -top-6 -left-6 w-44 h-44 rounded-full bg-[#0071E3] blur-3xl" />
+              <div className="absolute -top-4 -right-6 w-40 h-40 rounded-full bg-[#FBC02D] blur-3xl" />
+              <div className="absolute -bottom-8 left-1/4 w-44 h-44 rounded-full bg-[#EA4335] blur-3xl" />
+            </div>
           </div>
 
-          <div className="relative z-10 flex flex-col items-center justify-center gap-10">
-            <IsometricCubeLoader size="lg" />
+          <div className="relative z-10 flex flex-col items-center justify-center gap-6">
+            <GooeyLoader size="lg" showShadow />
 
-            <motion.div
+            <motion.p
               key={`title-${location.pathname}`}
               initial={
                 prefersReducedMotion
                   ? false
-                  : { opacity: 0, y: 10, filter: 'blur(4px)' }
+                  : { opacity: 0, y: 12, letterSpacing: '0.16em', filter: 'blur(6px)' }
               }
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="text-center space-y-1"
+              animate={{ opacity: 1, y: 0, letterSpacing: '-0.025em', filter: 'blur(0px)' }}
+              transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-2xl sm:text-3xl font-semibold leading-snug pb-1 loader-shimmer-text select-none text-center"
             >
-              <p className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.025em] loader-shimmer-text select-none">
-                {destinationLabel}
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                {location.pathname === '/' ? 'Full-Stack · Android · Applied AI' : 'Loading view'}
-              </p>
-            </motion.div>
+              {destinationLabel}
+            </motion.p>
           </div>
         </motion.div>
       )}
