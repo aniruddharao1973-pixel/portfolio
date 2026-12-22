@@ -150,7 +150,7 @@ export function HomePage() {
               <EditableProfileField
                 field="designation"
                 label="Professional Designation"
-                value={profile?.designation || 'Data & Full-Stack Engineer'}
+                value={profile?.designation || 'Full-Stack & Data Engineer'}
               />
             </h1>
 

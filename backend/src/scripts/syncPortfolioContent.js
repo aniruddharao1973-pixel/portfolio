@@ -519,9 +519,9 @@ export async function syncPortfolioContent() {
   await prisma.siteSettings.upsert({
     where: { siteKey: 'default' },
     update: {
-      siteTitle: 'Aniruddha Rao — Data & Full-Stack Engineer',
+      siteTitle: 'Aniruddha Rao — Full-Stack & Data Engineer',
       personalName: 'Aniruddha Rao',
-      designation: 'Data & Full-Stack Engineer',
+      designation: 'Full-Stack & Data Engineer',
       githubUsername: GITHUB_USERNAME,
       metaDescription:
         'Engineering portfolio of Aniruddha Rao showcasing full-stack web applications, data engineering, enterprise CRM systems, database architecture, cloud deployment, and industrial computer vision.',
@@ -530,11 +530,11 @@ export async function syncPortfolioContent() {
     },
     create: {
       siteKey: 'default',
-      siteTitle: 'Aniruddha Rao — Data & Full-Stack Engineer',
+      siteTitle: 'Aniruddha Rao — Full-Stack & Data Engineer',
       metaDescription:
         'Engineering portfolio of Aniruddha Rao showcasing full-stack web applications, data engineering, enterprise CRM systems, database architecture, cloud deployment, and industrial computer vision.',
       personalName: 'Aniruddha Rao',
-      designation: 'Data & Full-Stack Engineer',
+      designation: 'Full-Stack & Data Engineer',
       copyrightText: 'All rights reserved.',
       footerSummary:
         'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Data Engineering, Microsoft Azure VM, and Industrial Computer Vision.',
@@ -571,9 +571,9 @@ export async function syncPortfolioContent() {
     where: { profileKey: 'primary' },
     update: {
       fullName: 'Aniruddha Rao',
-      designation: 'Data & Full-Stack Engineer',
-      headline: 'Data & Full-Stack Engineer',
-      availabilityStatus: 'Open to Data & Full-Stack Engineering Roles',
+      designation: 'Full-Stack & Data Engineer',
+      headline: 'Full-Stack & Data Engineer',
+      availabilityStatus: 'Open to Full-Stack & Data Engineering Roles',
       specializations: VERIFIED_SPECIALIZATIONS,
       shortBio:
         'Engineering full-stack web applications, data engineering workflows, enterprise CRM and operations platforms, relational database architectures, cloud deployments, and industrial computer vision systems.',
@@ -583,13 +583,13 @@ export async function syncPortfolioContent() {
     create: {
       profileKey: 'primary',
       fullName: 'Aniruddha Rao',
-      designation: 'Data & Full-Stack Engineer',
-      headline: 'Data & Full-Stack Engineer',
+      designation: 'Full-Stack & Data Engineer',
+      headline: 'Full-Stack & Data Engineer',
       shortBio:
         'Engineering full-stack web applications, data engineering workflows, enterprise CRM and operations platforms, relational database architectures, cloud deployments, and industrial computer vision systems.',
       longBio:
         'Hands-on engineering experience spanning Full-Stack Application Development, Data Engineering, Enterprise CRM & Workflow Systems, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial Machine Learning & Computer Vision.',
-      availabilityStatus: 'Open to Data & Full-Stack Engineering Roles',
+      availabilityStatus: 'Open to Full-Stack & Data Engineering Roles',
       isAvailable: true,
       location: '',
       email: '',
@@ -759,7 +759,7 @@ export async function syncPortfolioContent() {
       pageSlug: 'global',
       sectionKey: 'header',
       blockKey: 'brand_subtitle',
-      content: 'Data & Full-Stack',
+      content: 'Full-Stack & Data',
     },
     {
       pageSlug: 'home',

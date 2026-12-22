@@ -147,7 +147,7 @@ export function PublicLayout() {
   });
 
   const brandMark = getGlobalBlock('header', 'brand_mark', 'Aniruddha Rao');
-  const brandSubtitle = getGlobalBlock('header', 'brand_subtitle', 'Data & Full-Stack');
+  const brandSubtitle = getGlobalBlock('header', 'brand_subtitle', 'Full-Stack & Data');
   const headerCta = getGlobalBlock('header', 'header_cta', 'Get in Touch');
 
   const footerEyebrow = getGlobalBlock(
@@ -170,7 +170,7 @@ export function PublicLayout() {
 
   const displayName = profile?.fullName || settings?.personalName || '';
   const displayDesignation =
-    profile?.designation || settings?.designation || 'Data & Full-Stack Engineer';
+    profile?.designation || settings?.designation || 'Full-Stack & Data Engineer';
   const contactEmail = profile?.email || settings?.contactEmail || '';
   const contactLocation = profile?.location || settings?.contactLocation || '';
   const visibleSocials = socialLinks.filter((s) => s.url && s.url.trim().length > 0);
