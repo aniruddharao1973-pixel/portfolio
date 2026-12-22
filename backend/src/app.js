@@ -42,15 +42,21 @@ export function createApp() {
     })
   );
 
-  const allowedOrigins = env.frontendUrl
-    .split(',')
-    .map((o) => o.trim())
-    .filter(Boolean);
+  const allowedOrigins = [
+    ...env.frontendUrl
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean),
+    ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+    ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]
+      : []),
+  ];
 
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
           return callback(null, true);
         }
         return callback(new Error(`CORS blocked origin: ${origin}`));

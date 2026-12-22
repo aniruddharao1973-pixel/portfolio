@@ -25,7 +25,11 @@ export const env = {
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
   siteUrl: process.env.SITE_URL || 'http://localhost:5173',
   storageDriver: (process.env.STORAGE_DRIVER || 'local').toLowerCase(),
-  localUploadDir: path.resolve(backendRoot, process.env.LOCAL_UPLOAD_DIR || '../uploads'),
+  localUploadDir: process.env.LOCAL_UPLOAD_DIR
+    ? path.resolve(backendRoot, process.env.LOCAL_UPLOAD_DIR)
+    : process.env.VERCEL
+    ? path.join('/tmp', 'portfolio-uploads')
+    : path.resolve(backendRoot, '../uploads'),
   azureStorageConnectionString: process.env.AZURE_STORAGE_CONNECTION_STRING || '',
   azureStorageContainer: process.env.AZURE_STORAGE_CONTAINER || 'portfolio-media',
   githubToken: process.env.GITHUB_TOKEN || '',
