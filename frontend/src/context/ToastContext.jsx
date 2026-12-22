@@ -31,7 +31,7 @@ export function ToastProvider({ children }) {
       {children}
       <div
         aria-live="polite"
-        className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+        className="fixed bottom-20 sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-5 z-[100] flex flex-col gap-2.5 sm:max-w-sm sm:w-full pointer-events-none"
       >
         {toasts.map((item) => {
           const isErr = item.type === 'error';
@@ -39,7 +39,7 @@ export function ToastProvider({ children }) {
           return (
             <div
               key={item.id}
-              className={`pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-[4px] border shadow-lg text-sm bg-surface ${
+              className={`pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-2xl border shadow-lg text-sm bg-white/95 backdrop-blur-md ${
                 isErr
                   ? 'border-crimson/40 text-crimson'
                   : isSuccess

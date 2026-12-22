@@ -37,6 +37,7 @@ async function request(path, options = {}) {
 export const authApi = {
   login: (credentials) => request('/auth/login', { method: 'POST', body: credentials }),
   logout: () => request('/auth/logout', { method: 'POST' }),
+  session: () => request('/auth/session'),
   me: () => request('/auth/me'),
   changePassword: (data) => request('/auth/password', { method: 'PUT', body: data }),
 };

@@ -19,15 +19,15 @@ const SHOWCASE_CARDS = [
   {
     to: '/skills',
     eyebrow: 'Technical Stack',
-    title: 'Languages, Data & Cloud Matrix',
-    desc: 'Organized capabilities across Python, JS, React, Node.js, FastAPI, PostgreSQL, Azure, and AI.',
+    title: 'Full-Stack, Android & AI Matrix',
+    desc: 'Consolidated capabilities across React.js, Node.js, Python, Kotlin, PostgreSQL, Azure VM, and Computer Vision.',
     modalDetails:
-      'Explore a structured, searchable capability matrix organized into 10 engineering categories—spanning core programming languages, frontend & backend frameworks, relational databases, ETL pipelines, industrial analytics, AI/ML, and cloud DevOps—without arbitrary proficiency ratings.',
+      'Explore a structured, searchable capability matrix organized into 8 engineering categories—spanning programming languages, frontend & backend frameworks, relational databases, Android development, AI/ML & computer vision, cloud & DevOps, and integrations.',
     highlights: [
-      'Python, JavaScript, SQL, Java & C++',
-      'React, Vite, Node.js, Express.js & FastAPI',
-      'PostgreSQL, SQL Server, MySQL & Prisma ORM',
-      'Azure Data Factory, Power BI, Computer Vision & LLMs',
+      'JavaScript, Python & Kotlin',
+      'React.js, Vite, Node.js, Express.js & FastAPI',
+      'PostgreSQL, Prisma ORM, MySQL & SQLite',
+      'Jetpack Compose, Ultralytics YOLO, OpenCV & Microsoft Azure VM',
     ],
     ctaLabel: 'Open Technical Skills',
     icon: Cpu,
@@ -37,15 +37,15 @@ const SHOWCASE_CARDS = [
   {
     to: '/projects',
     eyebrow: 'Case Studies',
-    title: 'Projects & Interactive Demos',
-    desc: 'Prepared for live embedded dashboards, charts, system architectures, and data tables.',
+    title: '6 Engineering Projects',
+    desc: 'Personal and enterprise applications spanning Android, CRM systems, 3D CMS, and industrial AI.',
     modalDetails:
-      'Architected to showcase real engineering case studies with embedded interactive demonstrations—including KPI dashboards, Recharts analytics, searchable datasets, and architectural documentation—managed dynamically from PostgreSQL.',
+      'Explore six real-world engineering projects managed dynamically in PostgreSQL—including CASHCUE (Personal Project), KAUSHALAM, MICROLOGIC EDGE, MTS NAYATI, PORTOFOLIO, and an Industrial AI, ML & Computer Vision Platform.',
     highlights: [
-      'Zero placeholder or fabricated projects',
-      'Embedded interactive dashboard & chart engine ready',
-      'Rich-text case studies & architecture notes',
-      'Managed dynamically via the Portfolio CMS',
+      'CASHCUE — Personal Project (Android + Web)',
+      'KAUSHALAM, MICROLOGIC EDGE & MTS NAYATI enterprise platforms',
+      'PORTOFOLIO — Dynamic 3D Full-Stack CMS on Azure VM',
+      'Industrial AI, Machine Learning & Computer Vision Platform',
     ],
     ctaLabel: 'Visit Projects Section',
     icon: FolderGit2,
@@ -192,7 +192,7 @@ export function AppleFeatureCarousel() {
               key={card.to}
               type="button"
               onClick={() => setSelectedCard(card)}
-              className={`text-left snap-start shrink-0 w-[300px] sm:w-[370px] h-[410px] rounded-[32px] border border-black/[0.06] bg-gradient-to-b ${card.tint} p-8 flex flex-col justify-between shadow-bento hover:shadow-bento-hover hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden`}
+              className={`text-left snap-start shrink-0 w-[84vw] max-w-[320px] sm:w-[370px] sm:max-w-none h-[370px] sm:h-[410px] rounded-[32px] border border-black/[0.06] bg-gradient-to-b ${card.tint} p-7 sm:p-8 flex flex-col justify-between shadow-bento hover:shadow-bento-hover hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden`}
             >
               <div
                 aria-hidden="true"

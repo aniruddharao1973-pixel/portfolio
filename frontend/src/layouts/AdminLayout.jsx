@@ -160,19 +160,32 @@ export function AdminLayout() {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0 bg-white">
-        <header className="h-16 bg-white/90 backdrop-blur-md border-b border-black/[0.06] px-5 flex items-center justify-between lg:hidden">
+        <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur-md border-b border-black/[0.06] px-4 sm:px-6 flex items-center justify-between gap-3 lg:hidden">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="p-2 rounded-full bg-structural text-ink border border-black/[0.05]"
+              aria-label="Open menu"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+            <span className="font-mono text-xs uppercase tracking-wider text-muted">
+              Portfolio CMS
+            </span>
+          </div>
+
           <button
             type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="p-2 rounded-full bg-structural"
-            aria-label="Open menu"
+            onClick={handleOpenVisualEditor}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-ink text-white text-xs font-medium rounded-full hover:bg-cobalt transition-colors shadow-sm"
           >
-            <Menu className="w-4 h-4" />
+            <Pencil className="w-3 h-3" />
+            <span>Edit Site</span>
           </button>
-          <span className="font-mono text-xs uppercase text-muted">Portfolio CMS</span>
         </header>
 
-        <main className="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
           <Outlet />
         </main>
       </div>
