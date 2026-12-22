@@ -377,6 +377,135 @@
   animation: loader-text-shimmer 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* 21st.dev-inspired 3D Isometric Cube Loader */
+.iso-boxes {
+  --iso-size: 32px;
+  --iso-duration: 820ms;
+  height: calc(var(--iso-size) * 2);
+  width: calc(var(--iso-size) * 3);
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  margin-top: calc(var(--iso-size) * 1.1 * -1);
+  transform: rotateX(60deg) rotateZ(45deg) rotateY(0deg) translateZ(0px);
+}
+
+.iso-box {
+  width: var(--iso-size);
+  height: var(--iso-size);
+  top: 0;
+  left: 0;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.iso-box-1 {
+  transform: translate(100%, 0);
+  animation: iso-box1 var(--iso-duration) linear infinite;
+}
+
+.iso-box-2 {
+  transform: translate(0, 100%);
+  animation: iso-box2 var(--iso-duration) linear infinite;
+}
+
+.iso-box-3 {
+  transform: translate(100%, 100%);
+  animation: iso-box3 var(--iso-duration) linear infinite;
+}
+
+.iso-box-4 {
+  transform: translate(200%, 0);
+  animation: iso-box4 var(--iso-duration) linear infinite;
+}
+
+.iso-face {
+  --iso-bg: #2563EB;
+  --iso-top: auto;
+  --iso-right: auto;
+  --iso-bottom: auto;
+  --iso-left: auto;
+  --iso-rx: 0deg;
+  --iso-ry: 0deg;
+  --iso-tz: calc(var(--iso-size) / 2);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--iso-bg);
+  top: var(--iso-top);
+  right: var(--iso-right);
+  bottom: var(--iso-bottom);
+  left: var(--iso-left);
+  transform: rotateY(var(--iso-ry)) rotateX(var(--iso-rx)) translateZ(var(--iso-tz));
+  border-radius: 3px;
+}
+
+.iso-face-top {
+  --iso-top: 0;
+  --iso-left: 0;
+  --iso-bg: #3B82F6;
+}
+
+.iso-face-right {
+  --iso-bg: #0052B4;
+  --iso-right: 0;
+  --iso-ry: 90deg;
+}
+
+.iso-face-left {
+  --iso-bg: #0071E3;
+  --iso-rx: -90deg;
+}
+
+.iso-face-shadow {
+  --iso-bg: rgba(15, 23, 42, 0.08);
+  --iso-top: 0;
+  --iso-left: 0;
+  --iso-tz: calc(var(--iso-size) * 3 * -1);
+}
+
+@keyframes iso-box1 {
+  0%, 50% {
+    transform: translate(100%, 0);
+  }
+  100% {
+    transform: translate(200%, 0);
+  }
+}
+
+@keyframes iso-box2 {
+  0% {
+    transform: translate(0, 100%);
+  }
+  50% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(100%, 0);
+  }
+}
+
+@keyframes iso-box3 {
+  0%, 50% {
+    transform: translate(100%, 100%);
+  }
+  100% {
+    transform: translate(0, 100%);
+  }
+}
+
+@keyframes iso-box4 {
+  0% {
+    transform: translate(200%, 0);
+  }
+  50% {
+    transform: translate(200%, 100%);
+  }
+  100% {
+    transform: translate(100%, 100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
