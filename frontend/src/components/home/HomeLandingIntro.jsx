@@ -4,10 +4,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 export const HOME_INTRO_SESSION_KEY = 'portfolio_home_intro_seen';
 
 const PILLARS = [
-  { label: 'Full-Stack Web', accent: '#0071E3' },
-  { label: 'Native Android', accent: '#188038' },
-  { label: '3D Web & CMS', accent: '#4F46E5' },
-  { label: 'Industrial AI & CV', accent: '#7C3AED' },
+  { label: 'Full-Stack Web', tag: 'React · Node.js · PostgreSQL', accent: '#0071E3' },
+  { label: 'Native Android', tag: 'Kotlin · Jetpack Compose', accent: '#188038' },
+  { label: '3D Web & CMS', tag: 'Three.js · Azure VM', accent: '#4F46E5' },
+  { label: 'Industrial AI', tag: 'YOLO · OpenCV · FastAPI', accent: '#7C3AED' },
 ];
 
 export function hasSeenHomeIntro() {
@@ -32,7 +32,7 @@ export function HomeLandingIntro({ onRevealStart, onComplete }) {
   const [shouldShow, setShouldShow] = useState(
     () => !prefersReducedMotion && !hasSeenHomeIntro()
   );
-  const [phase, setPhase] = useState('counting'); // 'counting' | 'splitting' | 'done'
+  const [phase, setPhase] = useState('counting'); // 'counting' | 'exiting' | 'done'
   const [progress, setProgress] = useState(0);
   const [pillarIdx, setPillarIdx] = useState(0);
 
@@ -45,31 +45,26 @@ export function HomeLandingIntro({ onRevealStart, onComplete }) {
 
     document.body.style.overflow = 'hidden';
 
-    const duration = 1650; // smooth 1.65s count 0 -> 100
+    const duration = 1700;
     let startTime = 0;
     let rafId = 0;
-    let splitTimer = 0;
+    let exitTimer = 0;
     let doneTimer = 0;
 
     const tick = (now) => {
       if (!startTime) startTime = now;
       const raw = Math.min((now - startTime) / duration, 1);
-      // Ease-out cubic so counter feels crisp and responsive
-      const eased = 1 - Math.pow(1 - raw, 2.4);
+      const eased = 1 - Math.pow(1 - raw, 2.3);
       const pct = Math.min(100, Math.round(eased * 100));
 
       setProgress(pct);
-      const nextPillar = Math.min(
-        PILLARS.length - 1,
-        Math.floor(raw * PILLARS.length)
-      );
-      setPillarIdx(nextPillar);
+      setPillarIdx(Math.min(PILLARS.length - 1, Math.floor(raw * PILLARS.length)));
 
       if (raw < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        splitTimer = window.setTimeout(() => {
-          setPhase('splitting');
+        exitTimer = window.setTimeout(() => {
+          setPhase('exiting');
           onRevealStart?.();
           document.body.style.overflow = '';
 
@@ -87,7 +82,7 @@ export function HomeLandingIntro({ onRevealStart, onComplete }) {
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.clearTimeout(splitTimer);
+      window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
       document.body.style.overflow = '';
     };
@@ -96,7 +91,7 @@ export function HomeLandingIntro({ onRevealStart, onComplete }) {
   const handleSkip = () => {
     markHomeIntroSeen();
     document.body.style.overflow = '';
-    setPhase('splitting');
+    setPhase('exiting');
     onRevealStart?.();
     window.setTimeout(() => {
       setPhase('done');
@@ -107,80 +102,44 @@ export function HomeLandingIntro({ onRevealStart, onComplete }) {
 
   if (!shouldShow || phase === 'done') return null;
 
-  const isSplitting = phase === 'splitting';
+  const isExiting = phase === 'exiting';
   const activePillar = PILLARS[pillarIdx];
 
   return (
-    <div
-      className="fixed inset-0 z-[120] pointer-events-auto overflow-hidden select-none"
+    <motion.div
+      initial={{ y: '0%' }}
+      animate={{ y: isExiting ? '-100%' : '0%' }}
+      transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+      className="fixed inset-0 z-[120] bg-[#F7F9FC] text-ink select-none overflow-hidden flex flex-col justify-between p-6 sm:p-10 lg:p-14"
       aria-label="Portfolio introduction"
     >
-      {/* TOP CURTAIN */}
-      <motion.div
-        initial={{ y: '0%' }}
-        animate={{ y: isSplitting ? '-100%' : '0%' }}
-        transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-[#F6F9FE] via-[#EFF4FC] to-[#EBF1FA] border-b border-black/[0.06] overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[620px] h-[340px] rounded-full opacity-75"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(0,113,227,0.16) 0%, rgba(79,70,229,0.08) 50%, rgba(246,249,254,0) 75%)',
-          }}
-        />
-      </motion.div>
-
-      {/* BOTTOM CURTAIN */}
-      <motion.div
-        initial={{ y: '0%' }}
-        animate={{ y: isSplitting ? '100%' : '0%' }}
-        transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#F6F9FE] via-[#EFF4FC] to-[#EBF1FA] border-t border-black/[0.06] overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[620px] h-[340px] rounded-full opacity-70"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(24,128,56,0.12) 0%, rgba(124,58,237,0.07) 50%, rgba(246,249,254,0) 75%)',
-          }}
-        />
-      </motion.div>
-
-      {/* Center Expanding Accent Seam Line */}
-      <motion.div
+      {/* Subtle full-bleed architectural dot grid */}
+      <div
         aria-hidden="true"
-        initial={{ scaleX: 0, opacity: 0.85 }}
-        animate={{
-          scaleX: progress / 100,
-          opacity: isSplitting ? 0 : 0.9,
+        className="pointer-events-none absolute inset-0 opacity-[0.45]"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
         }}
-        transition={{ duration: 0.12, ease: 'linear' }}
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] origin-center bg-gradient-to-r from-transparent via-cobalt to-transparent z-20"
       />
 
-      {/* CENTER KINETIC STAGE */}
+      {/* Soft ambient color aura that shifts subtly with active pillar */}
       <motion.div
+        aria-hidden="true"
         animate={{
-          opacity: isSplitting ? 0 : 1,
-          scale: isSplitting ? 0.96 : 1,
+          background: `radial-gradient(55% 45% at 50% 48%, ${activePillar.accent}1C 0%, rgba(247,249,252,0) 75%)`,
         }}
-        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-30 w-full h-full flex flex-col items-center justify-center px-6 text-center"
-      >
-        <div className="space-y-6 max-w-md w-full">
-          {/* Geometric Stacked Emblem */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.82, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-            className="w-14 h-14 mx-auto rounded-[18px] bg-ink text-white flex items-center justify-center shadow-[0_16px_36px_-10px_rgba(15,23,42,0.35)]"
-          >
+        transition={{ duration: 0.45 }}
+        className="pointer-events-none absolute inset-0"
+      />
+
+      {/* TOP BAR: Brand Identity (Left) + Skip (Right) */}
+      <div className="relative z-10 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span className="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center shadow-sm">
             <svg
               viewBox="0 0 24 24"
-              className="w-7 h-7"
+              className="w-4 h-4"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -192,56 +151,107 @@ export function HomeLandingIntro({ onRevealStart, onComplete }) {
               <polyline points="2 12 12 17 22 12" />
               <polyline points="2 17 12 22 22 17" />
             </svg>
-          </motion.div>
-
-          {/* Cycling Masked Kinetic Pillar Typography */}
-          <div className="space-y-2">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted">
+          </span>
+          <div className="leading-tight">
+            <p className="font-display font-semibold text-sm sm:text-base text-ink tracking-tight">
+              Aniruddha Rao
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
               Engineering Portfolio
             </p>
-            <div className="h-11 sm:h-12 overflow-hidden flex items-center justify-center">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={activePillar.label}
-                  initial={{ y: '100%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  exit={{ y: '-100%', opacity: 0 }}
-                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em]"
-                  style={{ color: activePillar.accent }}
-                >
-                  {activePillar.label}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Live Progress Counter & Slim Bar */}
-          <div className="space-y-2.5 max-w-[240px] mx-auto pt-1">
-            <div className="flex items-center justify-between font-mono text-xs text-muted tabular-nums">
-              <span>INITIALIZING</span>
-              <span className="font-semibold text-ink">
-                {String(progress).padStart(2, '0')}%
-              </span>
-            </div>
-            <div className="h-1.5 w-full rounded-full bg-black/[0.07] overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-cobalt via-indigo-500 to-emerald transition-[width] duration-75"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
           </div>
         </div>
 
-        {/* Subtle Skip Button */}
         <button
           type="button"
           onClick={handleSkip}
-          className="absolute bottom-7 right-7 px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-black/[0.07] text-[11px] font-medium text-muted hover:text-ink shadow-sm transition-colors"
+          className="px-4 py-1.5 rounded-full bg-white/85 hover:bg-white border border-black/[0.08] text-xs font-medium text-muted hover:text-ink shadow-xs transition-colors"
         >
-          Skip Intro
+          Skip
         </button>
-      </motion.div>
-    </div>
+      </div>
+
+      {/* CENTERPIECE: Bold Editorial Kinetic Display Typography */}
+      <div className="relative z-10 max-w-5xl space-y-3 sm:space-y-4">
+        <div className="h-14 sm:h-20 lg:h-28 overflow-hidden flex items-center">
+          <AnimatePresence mode="wait">
+            <motion.h1
+              key={activePillar.label}
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              exit={{ y: '-100%', opacity: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-4xl sm:text-6xl lg:text-[84px] font-semibold text-ink tracking-[-0.04em] leading-none flex items-center gap-3 sm:gap-4"
+            >
+              <span>{activePillar.label}</span>
+              <span
+                className="w-3 h-3 sm:w-4 sm:h-4 rounded-full shrink-0"
+                style={{ backgroundColor: activePillar.accent }}
+              />
+            </motion.h1>
+          </AnimatePresence>
+        </div>
+
+        <div className="h-6 overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={activePillar.tag}
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              exit={{ y: '-100%', opacity: 0 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-muted"
+            >
+              {activePillar.tag}
+            </motion.p>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* BOTTOM BAR: Active Pillar Pills (Left) + Large Editorial Counter (Right) */}
+      <div className="relative z-10 flex items-end justify-between gap-6">
+        <div className="hidden sm:flex flex-wrap items-center gap-2">
+          {PILLARS.map((p, idx) => {
+            const active = idx === pillarIdx;
+            const passed = idx < pillarIdx;
+            return (
+              <span
+                key={p.label}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 ${
+                  active
+                    ? 'bg-ink text-white border-ink shadow-sm'
+                    : passed
+                    ? 'bg-white/90 text-ink/75 border-black/[0.08]'
+                    : 'bg-white/40 text-muted/60 border-black/[0.05]'
+                }`}
+              >
+                {p.label}
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Mobile compact progress dots */}
+        <div className="flex sm:hidden items-center gap-1.5 pb-2">
+          {PILLARS.map((p, idx) => (
+            <span
+              key={p.label}
+              className="h-1.5 rounded-full transition-all duration-200"
+              style={{
+                width: idx === pillarIdx ? 24 : 8,
+                backgroundColor: idx <= pillarIdx ? activePillar.accent : 'rgba(15,23,42,0.14)',
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="text-right leading-none">
+          <span className="font-display text-5xl sm:text-7xl font-light tracking-[-0.04em] text-ink tabular-nums">
+            {String(progress).padStart(2, '0')}
+          </span>
+          <span className="font-mono text-sm sm:text-base text-muted ml-1">%</span>
+        </div>
+      </div>
+    </motion.div>
   );
 }
