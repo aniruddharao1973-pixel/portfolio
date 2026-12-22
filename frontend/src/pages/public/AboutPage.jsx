@@ -27,7 +27,7 @@ export function AboutPage() {
   const aspBody = getBlock('narrative', 'aspirations_body', '');
 
   const specializations = Array.isArray(profile?.specializations) ? profile.specializations : [];
-  const portraitUrl = profile?.profileImage?.url || '/images/profile.jpg';
+  const portraitUrl = profile?.profileImage?.url || '/images/profile.jpg?v=2';
 
   const handleProfileImage = async (asset) => {
     try {
