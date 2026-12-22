@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useSite } from '../../context/SiteContext.jsx';
 import { GooeyLoader } from './GooeyLoader.jsx';
+import { hasSeenHomeIntro } from '../home/HomeLandingIntro.jsx';
 
 const DISPLAY_DURATION_MS = 2000;
 
@@ -32,8 +33,10 @@ export function PageLoader() {
   const prefersReducedMotion = useReducedMotion();
   const [transitioning, setTransitioning] = useState(!prefersReducedMotion);
 
+  const isInitialHomeLanding = location.pathname === '/' && !hasSeenHomeIntro();
+
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || isInitialHomeLanding) {
       setTransitioning(false);
       return undefined;
     }
@@ -46,14 +49,14 @@ export function PageLoader() {
     }, DISPLAY_DURATION_MS);
 
     return () => clearTimeout(timer);
-  }, [location.pathname, prefersReducedMotion]);
+  }, [location.pathname, prefersReducedMotion, isInitialHomeLanding]);
 
   const destinationLabel = useMemo(
     () => resolveRouteLabel(location.pathname, navigation?.all || []),
     [location.pathname, navigation?.all]
   );
 
-  const isVisible = loading || transitioning;
+  const isVisible = !isInitialHomeLanding && (loading || transitioning);
 
   return (
     <AnimatePresence>

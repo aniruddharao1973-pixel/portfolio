@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
@@ -16,6 +16,7 @@ import { ScrollArchitectureShowcase } from '../../components/visuals/ScrollArchi
 import { ScrollRevealStatement } from '../../components/home/ScrollRevealStatement.jsx';
 import { StickyCapabilitiesShowcase } from '../../components/home/StickyCapabilitiesShowcase.jsx';
 import { AppleFeatureCarousel } from '../../components/home/AppleFeatureCarousel.jsx';
+import { HomeLandingIntro, hasSeenHomeIntro } from '../../components/home/HomeLandingIntro.jsx';
 import { FlipWords } from '../../components/ui/FlipWords.jsx';
 import { DotGridBackground } from '../../components/ui/DotGridBackground.jsx';
 import { profileApi } from '../../services/api.js';
@@ -27,6 +28,9 @@ export function HomePage() {
   const toast = useToast();
   const prefersReducedMotion = useReducedMotion();
   const heroRef = useRef(null);
+  const [heroReady, setHeroReady] = useState(
+    () => Boolean(prefersReducedMotion) || hasSeenHomeIntro()
+  );
 
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
@@ -82,6 +86,9 @@ export function HomePage() {
 
   return (
     <div className="bg-white">
+      {/* Initial First-Visit Split-Curtain Kinetic Reveal */}
+      <HomeLandingIntro onRevealStart={() => setHeroReady(true)} />
+
       {/* ACT 1 — Focused Above-the-Fold Keynote Hero (Peeks into Console Below) */}
       <section
         ref={heroRef}
@@ -95,10 +102,10 @@ export function HomePage() {
                 ? undefined
                 : { y: heroY, scale: heroScale, opacity: heroOpacity }
             }
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-4xl mx-auto text-center space-y-5"
+            initial={{ opacity: 0, y: 22 }}
+            animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-5xl mx-auto text-center space-y-5"
           >
             {/* Single Clean Status Pill (eyebrow stays editable in Edit Mode) */}
             <div className="flex flex-wrap items-center justify-center gap-2.5">
