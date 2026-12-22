@@ -30,6 +30,30 @@ import { EditableBlock } from '../components/cms/EditableBlock.jsx';
 import { EditableProfileField } from '../components/cms/EditableProfileField.jsx';
 import { FloatingDock } from '../components/ui/FloatingDock.jsx';
 
+const FALLBACK_HEADER_NAV = [
+  { id: 'fb-h-home', label: 'Home', path: '/' },
+  { id: 'fb-h-about', label: 'About', path: '/about' },
+  { id: 'fb-h-exp', label: 'Experience', path: '/experience' },
+  { id: 'fb-h-skills', label: 'Skills', path: '/skills' },
+  { id: 'fb-h-projects', label: 'Projects', path: '/projects' },
+  { id: 'fb-h-edu', label: 'Education', path: '/education' },
+  { id: 'fb-h-blog', label: 'Insights', path: '/blog' },
+  { id: 'fb-h-contact', label: 'Contact', path: '/contact' },
+];
+
+const FALLBACK_FOOTER_NAV = [
+  { id: 'fb-f-home', label: 'Home', path: '/' },
+  { id: 'fb-f-about', label: 'About', path: '/about' },
+  { id: 'fb-f-projects', label: 'Projects', path: '/projects' },
+  { id: 'fb-f-skills', label: 'Skills', path: '/skills' },
+  { id: 'fb-f-certs', label: 'Certifications', path: '/certifications' },
+  { id: 'fb-f-ach', label: 'Achievements', path: '/achievements' },
+  { id: 'fb-f-gh', label: 'GitHub', path: '/github' },
+  { id: 'fb-f-blog', label: 'Insights', path: '/blog' },
+  { id: 'fb-f-hobbies', label: 'Hobbies', path: '/hobbies' },
+  { id: 'fb-f-contact', label: 'Contact', path: '/contact' },
+];
+
 function SocialIcon({ iconName }) {
   const key = (iconName || '').toLowerCase();
   if (key.includes('github')) return <Github className="w-4 h-4" />;
@@ -151,10 +175,12 @@ export function PublicLayout() {
   const contactLocation = profile?.location || settings?.contactLocation || '';
   const visibleSocials = socialLinks.filter((s) => s.url && s.url.trim().length > 0);
 
-  const footerNav = navigation.footer || [];
+  const headerNav = navigation.header?.length > 0 ? navigation.header : FALLBACK_HEADER_NAV;
+  const footerNav = navigation.footer?.length > 0 ? navigation.footer : FALLBACK_FOOTER_NAV;
   const splitIndex = Math.ceil(footerNav.length / 2);
   const footerColPrimary = footerNav.slice(0, splitIndex);
   const footerColSecondary = footerNav.slice(splitIndex);
+  const isContactPage = pathname.startsWith('/contact');
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -198,7 +224,7 @@ export function PublicLayout() {
             className="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-structural border border-black/[0.05]"
             aria-label="Primary navigation"
           >
-            {(navigation.header || []).map((item) => (
+            {headerNav.map((item) => (
               <EditableNavItem
                 key={item.id}
                 item={item}
@@ -322,7 +348,7 @@ export function PublicLayout() {
                   Navigation
                 </p>
 
-                {(navigation.header || []).map((item) => {
+                {headerNav.map((item) => {
                   const isActive =
                     item.path === '/' ? pathname === '/' : pathname.startsWith(item.path);
                   return (
@@ -457,69 +483,71 @@ export function PublicLayout() {
         />
 
         <div className="container-editorial relative z-10 pt-12 pb-24 md:pb-28 space-y-12">
-          {/* Elevated Pre-Footer Showcase Bento Card */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#131C31] via-[#111827] to-[#0F172A] rounded-[28px] sm:rounded-[32px] border border-white/[0.1] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.65)] p-7 sm:p-11">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-80"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(0,113,227,0.24) 0%, rgba(16,185,129,0.10) 55%, rgba(15,23,42,0) 75%)',
-              }}
-            />
+          {/* Elevated Pre-Footer Showcase Bento Card (hidden on /contact to avoid redundant CTA) */}
+          {!isContactPage && (
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#131C31] via-[#111827] to-[#0F172A] rounded-[28px] sm:rounded-[32px] border border-white/[0.1] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.65)] p-7 sm:p-11">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-80"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(0,113,227,0.24) 0%, rgba(16,185,129,0.10) 55%, rgba(15,23,42,0) 75%)',
+                }}
+              />
 
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
-              <div className="space-y-3 max-w-2xl">
-                <EditableBlock
-                  block={footerEyebrow.block}
-                  value={footerEyebrow.value}
-                  as="p"
-                  className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]"
-                  onUpdated={refreshSite}
-                />
-                <EditableBlock
-                  block={footerHeadline.block}
-                  value={footerHeadline.value}
-                  as="h2"
-                  className="font-display text-2xl sm:text-4xl font-semibold text-white leading-[1.12] tracking-[-0.03em]"
-                  onUpdated={refreshSite}
-                />
-                <EditableBlock
-                  block={footerSummary.block}
-                  value={footerSummary.value}
-                  as="p"
-                  multiline
-                  className="text-sm sm:text-base text-slate-300 leading-relaxed"
-                  onUpdated={refreshSite}
-                />
-              </div>
+              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+                <div className="space-y-3 max-w-2xl">
+                  <EditableBlock
+                    block={footerEyebrow.block}
+                    value={footerEyebrow.value}
+                    as="p"
+                    className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]"
+                    onUpdated={refreshSite}
+                  />
+                  <EditableBlock
+                    block={footerHeadline.block}
+                    value={footerHeadline.value}
+                    as="h2"
+                    className="font-display text-2xl sm:text-4xl font-semibold text-white leading-[1.12] tracking-[-0.03em]"
+                    onUpdated={refreshSite}
+                  />
+                  <EditableBlock
+                    block={footerSummary.block}
+                    value={footerSummary.value}
+                    as="p"
+                    multiline
+                    className="text-sm sm:text-base text-slate-300 leading-relaxed"
+                    onUpdated={refreshSite}
+                  />
+                </div>
 
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Link to="/contact" className="arch-btn-primary">
-                  <span>Start a Conversation</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-                {activeResume ? (
-                  <a
-                    href="/api/resume/download"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium bg-white/10 text-white rounded-full border border-white/15 hover:bg-white/15 transition-all"
-                    download
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>Resume PDF</span>
-                  </a>
-                ) : (
-                  <Link
-                    to="/skills"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium bg-white/10 text-white rounded-full border border-white/15 hover:bg-white/15 transition-all"
-                  >
-                    <Layers className="w-4 h-4" />
-                    <span>Explore Stack</span>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <Link to="/contact" className="arch-btn-primary">
+                    <span>Start a Conversation</span>
+                    <ArrowUpRight className="w-4 h-4" />
                   </Link>
-                )}
+                  {activeResume ? (
+                    <a
+                      href="/api/resume/download"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium bg-white/10 text-white rounded-full border border-white/15 hover:bg-white/15 transition-all"
+                      download
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Resume PDF</span>
+                    </a>
+                  ) : (
+                    <Link
+                      to="/skills"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium bg-white/10 text-white rounded-full border border-white/15 hover:bg-white/15 transition-all"
+                    >
+                      <Layers className="w-4 h-4" />
+                      <span>Explore Stack</span>
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Dark-Glass Bento Directory Grid (Mobile, Tablet & Desktop) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8">
