@@ -40,12 +40,12 @@ const SHOWCASE_CARDS = [
     title: '6 Engineering Projects',
     desc: 'Personal and enterprise applications spanning Android, CRM systems, 3D CMS, and industrial AI.',
     modalDetails:
-      'Explore six real-world engineering projects managed dynamically in PostgreSQL—including CASHCUE (Personal Project), KAUSHALAM, MICROLOGIC EDGE, MTS NAYATI, PORTOFOLIO, and an Industrial AI, ML & Computer Vision Platform.',
+      'Explore six real-world engineering projects managed dynamically in PostgreSQL—including CASHCUE (Personal Project), KAUSHALAM, MICROLOGIC EDGE, MTS NAYATI, PORTOFOLIO, and FACTEYES ANALYTICS.',
     highlights: [
       'CASHCUE — Personal Project (Android + Web)',
       'KAUSHALAM, MICROLOGIC EDGE & MTS NAYATI enterprise platforms',
       'PORTOFOLIO — Dynamic 3D Full-Stack CMS on Azure VM',
-      'Industrial AI, Machine Learning & Computer Vision Platform',
+      'FACTEYES ANALYTICS — Industrial Analytics, Predictive ML & Vision',
     ],
     ctaLabel: 'Visit Projects Section',
     icon: FolderGit2,
