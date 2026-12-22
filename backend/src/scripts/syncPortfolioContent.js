@@ -519,8 +519,8 @@ export async function syncPortfolioContent() {
   await prisma.siteSettings.upsert({
     where: { siteKey: 'default' },
     update: {
-      siteTitle: 'Full-Stack, Android & Applied AI Engineering Portfolio',
-      designation: 'Full-Stack, Android & Applied AI Engineer',
+      siteTitle: 'Full-Stack, Android & Data Engineering Portfolio',
+      designation: 'Full-Stack, Android & Data Engineer',
       githubUsername: GITHUB_USERNAME,
       metaDescription:
         'Full-stack engineering portfolio showcasing web applications, native Android development, enterprise CRM systems, database architecture, cloud deployment, AI/ML, and industrial computer vision.',
@@ -529,11 +529,11 @@ export async function syncPortfolioContent() {
     },
     create: {
       siteKey: 'default',
-      siteTitle: 'Full-Stack, Android & Industrial AI Engineering Portfolio',
+      siteTitle: 'Full-Stack, Android & Data Engineering Portfolio',
       metaDescription:
-        'Full-stack engineering portfolio showcasing web applications, native Android development, enterprise CRM systems, database architecture, cloud deployment, AI/ML, and industrial computer vision.',
+        'Full-stack engineering portfolio showcasing web applications, native Android development, enterprise CRM systems, database architecture, cloud deployment, data engineering, and industrial computer vision.',
       personalName: '',
-      designation: 'Full-Stack, Android & Applied AI Engineer',
+      designation: 'Full-Stack, Android & Data Engineer',
       copyrightText: 'All rights reserved.',
       footerSummary:
         'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Android, Microsoft Azure VM, and Industrial AI & Computer Vision.',
@@ -569,9 +569,9 @@ export async function syncPortfolioContent() {
   await prisma.personalInformation.upsert({
     where: { profileKey: 'primary' },
     update: {
-      designation: 'Full-Stack, Android & Applied AI Engineer',
-      headline: 'Full-Stack, Android & Applied AI Engineer',
-      availabilityStatus: 'Open to Full-Stack & Applied AI Roles',
+      designation: 'Full-Stack, Android & Data Engineer',
+      headline: 'Full-Stack, Android & Data Engineer',
+      availabilityStatus: 'Open to Full-Stack & Data Engineering Roles',
       specializations: VERIFIED_SPECIALIZATIONS,
       shortBio:
         'Engineering full-stack web applications, native Android apps, enterprise CRM and workflow platforms, relational database architectures, cloud deployments, and industrial AI & computer vision systems.',
@@ -581,13 +581,13 @@ export async function syncPortfolioContent() {
     create: {
       profileKey: 'primary',
       fullName: '',
-      designation: 'Full-Stack, Android & Applied AI Engineer',
-      headline: 'Full-Stack, Android & Applied AI Engineer',
+      designation: 'Full-Stack, Android & Data Engineer',
+      headline: 'Full-Stack, Android & Data Engineer',
       shortBio:
         'Engineering full-stack web applications, native Android apps, enterprise CRM and workflow platforms, relational database architectures, cloud deployments, and industrial AI & computer vision systems.',
       longBio:
         'Hands-on engineering experience spanning Full-Stack Application Development, Enterprise CRM & Workflow Systems, Android Mobile Development, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial AI, Machine Learning & Computer Vision.',
-      availabilityStatus: 'Open to Full-Stack & Applied AI Roles',
+      availabilityStatus: 'Open to Full-Stack & Data Engineering Roles',
       isAvailable: true,
       location: '',
       email: '',
