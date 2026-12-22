@@ -27,6 +27,7 @@ export function AboutPage() {
   const aspBody = getBlock('narrative', 'aspirations_body', '');
 
   const specializations = Array.isArray(profile?.specializations) ? profile.specializations : [];
+  const portraitUrl = profile?.profileImage?.url || '/images/profile.jpg';
 
   const handleProfileImage = async (asset) => {
     try {
@@ -67,6 +68,28 @@ export function AboutPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
+          {/* Mobile-only HD Profile Portrait */}
+          <div className="md:hidden bento-tile p-3 overflow-hidden">
+            <div className="relative aspect-[4/5] rounded-[22px] overflow-hidden bg-slate-100">
+              <img
+                src={portraitUrl}
+                alt={profile?.fullName || 'Aniruddha Rao'}
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover object-[50%_18%]"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent" />
+              <div className="absolute inset-x-4 bottom-4 text-white">
+                <p className="font-display font-semibold text-base leading-tight">
+                  {profile?.fullName || 'Aniruddha Rao'}
+                </p>
+                <p className="text-xs text-white/80 mt-0.5">
+                  {profile?.designation || 'Full-Stack & Data Engineer'}
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div className="bento-tile p-7 space-y-5">
             <p className="eyebrow-label">Identity &amp; Focus</p>
             {(profile?.fullName || isEditMode) && (
