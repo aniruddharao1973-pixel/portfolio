@@ -59,7 +59,6 @@ export function HomePage() {
   const specializations = Array.isArray(profile?.specializations) ? profile.specializations : [];
   const highlights = Array.isArray(profile?.highlights) ? profile.highlights : [];
   const visibleSocials = socialLinks.filter((s) => s.url && s.url.trim().length > 0);
-  const avatarUrl = profile?.profileImage?.url || '/images/profile.jpg';
 
   const handleSelectHeroImage = async (asset) => {
     try {
@@ -134,29 +133,6 @@ export function HomePage() {
                   />
                 </span>
               )}
-            </div>
-
-            {/* Clean Circular HD Profile Avatar */}
-            <div className="flex justify-center pt-1">
-              <div className="relative inline-block">
-                <div
-                  aria-hidden="true"
-                  className="absolute -inset-1 rounded-full bg-gradient-to-tr from-cobalt/35 via-indigo-400/25 to-emerald/35 blur-md opacity-80"
-                />
-                <img
-                  src={avatarUrl}
-                  alt={profile?.fullName || 'Aniruddha Rao'}
-                  loading="eager"
-                  decoding="async"
-                  className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover object-[50%_18%] ring-4 ring-white shadow-[0_12px_30px_-8px_rgba(15,23,42,0.22)]"
-                />
-                {profile?.isAvailable !== false && (
-                  <span
-                    title="Available for opportunities"
-                    className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald ring-2 ring-white shadow-sm"
-                  />
-                )}
-              </div>
             </div>
 
             {(profile?.fullName || isEditMode) && (

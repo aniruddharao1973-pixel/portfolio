@@ -48,7 +48,6 @@ export function ContactPage() {
   const email = profile?.email || settings?.contactEmail || '';
   const location = profile?.location || settings?.contactLocation || '';
   const visibleSocials = socialLinks.filter((s) => s.url && s.url.trim().length > 0);
-  const avatarUrl = profile?.profileImage?.url || '/images/profile.jpg';
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -172,18 +171,11 @@ export function ContactPage() {
         <aside className="lg:col-span-5 space-y-6">
           <div className="bento-tile p-7 sm:p-8 space-y-6">
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-black/[0.06]">
-              <div className="flex items-center gap-3 min-w-0">
-                <img
-                  src={avatarUrl}
-                  alt={profile?.fullName || 'Aniruddha Rao'}
-                  className="w-12 h-12 rounded-full object-cover object-[50%_18%] ring-2 ring-white shadow-sm shrink-0"
-                />
-                <div className="min-w-0">
-                  <p className="eyebrow-label">CONNECT DIRECTLY</p>
-                  <h2 className="font-display text-lg sm:text-xl font-semibold text-ink mt-0.5 truncate">
-                    Direct Channels
-                  </h2>
-                </div>
+              <div>
+                <p className="eyebrow-label">CONNECT DIRECTLY</p>
+                <h2 className="font-display text-xl font-semibold text-ink mt-1">
+                  Direct Channels
+                </h2>
               </div>
               {profile?.isAvailable !== false && (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald/25 text-[11px] font-semibold text-emerald shrink-0">
