@@ -41,7 +41,7 @@ const PAGES_SEED = [
         subtitle: 'Navigation bar branding and primary action.',
         order: 1,
         blocks: [
-          { key: 'brand_mark', label: 'Brand Name', blockType: 'TEXT', content: 'Portfolio', order: 1 },
+          { key: 'brand_mark', label: 'Brand Name', blockType: 'TEXT', content: 'Aniruddha Rao', order: 1 },
           { key: 'brand_subtitle', label: 'Header Subtitle', blockType: 'TEXT', content: 'Data & Full-Stack', order: 2 },
           { key: 'header_cta', label: 'Header Action Button', blockType: 'BUTTON', content: 'Get in Touch', order: 3 },
         ],

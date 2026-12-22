@@ -519,24 +519,25 @@ export async function syncPortfolioContent() {
   await prisma.siteSettings.upsert({
     where: { siteKey: 'default' },
     update: {
-      siteTitle: 'Full-Stack, Android & Data Engineering Portfolio',
-      designation: 'Full-Stack, Android & Data Engineer',
+      siteTitle: 'Aniruddha Rao — Data & Full-Stack Engineer',
+      personalName: 'Aniruddha Rao',
+      designation: 'Data & Full-Stack Engineer',
       githubUsername: GITHUB_USERNAME,
       metaDescription:
-        'Full-stack engineering portfolio showcasing web applications, native Android development, enterprise CRM systems, database architecture, cloud deployment, AI/ML, and industrial computer vision.',
+        'Engineering portfolio of Aniruddha Rao showcasing full-stack web applications, data engineering, enterprise CRM systems, database architecture, cloud deployment, and industrial computer vision.',
       footerSummary:
-        'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Android, Microsoft Azure VM, and Industrial AI & Computer Vision.',
+        'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Data Engineering, Microsoft Azure VM, and Industrial Computer Vision.',
     },
     create: {
       siteKey: 'default',
-      siteTitle: 'Full-Stack, Android & Data Engineering Portfolio',
+      siteTitle: 'Aniruddha Rao — Data & Full-Stack Engineer',
       metaDescription:
-        'Full-stack engineering portfolio showcasing web applications, native Android development, enterprise CRM systems, database architecture, cloud deployment, data engineering, and industrial computer vision.',
-      personalName: '',
-      designation: 'Full-Stack, Android & Data Engineer',
+        'Engineering portfolio of Aniruddha Rao showcasing full-stack web applications, data engineering, enterprise CRM systems, database architecture, cloud deployment, and industrial computer vision.',
+      personalName: 'Aniruddha Rao',
+      designation: 'Data & Full-Stack Engineer',
       copyrightText: 'All rights reserved.',
       footerSummary:
-        'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Android, Microsoft Azure VM, and Industrial AI & Computer Vision.',
+        'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Data Engineering, Microsoft Azure VM, and Industrial Computer Vision.',
       contactEmail: '',
       contactLocation: '',
       githubUsername: GITHUB_USERNAME,
@@ -569,25 +570,26 @@ export async function syncPortfolioContent() {
   await prisma.personalInformation.upsert({
     where: { profileKey: 'primary' },
     update: {
-      designation: 'Full-Stack, Android & Data Engineer',
-      headline: 'Full-Stack, Android & Data Engineer',
-      availabilityStatus: 'Open to Full-Stack & Data Engineering Roles',
+      fullName: 'Aniruddha Rao',
+      designation: 'Data & Full-Stack Engineer',
+      headline: 'Data & Full-Stack Engineer',
+      availabilityStatus: 'Open to Data & Full-Stack Engineering Roles',
       specializations: VERIFIED_SPECIALIZATIONS,
       shortBio:
-        'Engineering full-stack web applications, native Android apps, enterprise CRM and workflow platforms, relational database architectures, cloud deployments, and industrial AI & computer vision systems.',
+        'Engineering full-stack web applications, data engineering workflows, enterprise CRM and operations platforms, relational database architectures, cloud deployments, and industrial computer vision systems.',
       longBio:
-        'Hands-on engineering experience spanning Full-Stack Application Development, Enterprise CRM & Workflow Systems, Android Mobile Development, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial AI, Machine Learning & Computer Vision.',
+        'Hands-on engineering experience spanning Full-Stack Application Development, Data Engineering, Enterprise CRM & Workflow Systems, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial Machine Learning & Computer Vision.',
     },
     create: {
       profileKey: 'primary',
-      fullName: '',
-      designation: 'Full-Stack, Android & Data Engineer',
-      headline: 'Full-Stack, Android & Data Engineer',
+      fullName: 'Aniruddha Rao',
+      designation: 'Data & Full-Stack Engineer',
+      headline: 'Data & Full-Stack Engineer',
       shortBio:
-        'Engineering full-stack web applications, native Android apps, enterprise CRM and workflow platforms, relational database architectures, cloud deployments, and industrial AI & computer vision systems.',
+        'Engineering full-stack web applications, data engineering workflows, enterprise CRM and operations platforms, relational database architectures, cloud deployments, and industrial computer vision systems.',
       longBio:
-        'Hands-on engineering experience spanning Full-Stack Application Development, Enterprise CRM & Workflow Systems, Android Mobile Development, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial AI, Machine Learning & Computer Vision.',
-      availabilityStatus: 'Open to Full-Stack & Data Engineering Roles',
+        'Hands-on engineering experience spanning Full-Stack Application Development, Data Engineering, Enterprise CRM & Workflow Systems, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial Machine Learning & Computer Vision.',
+      availabilityStatus: 'Open to Data & Full-Stack Engineering Roles',
       isAvailable: true,
       location: '',
       email: '',
@@ -745,21 +747,33 @@ export async function syncPortfolioContent() {
     });
   }
 
-  // 6. Update CMS copy blocks on home/skills/projects pages to reflect verified experience accurately
+  // 6. Update CMS copy blocks on global/home/skills/projects pages to reflect verified experience accurately
   const blockUpdates = [
+    {
+      pageSlug: 'global',
+      sectionKey: 'header',
+      blockKey: 'brand_mark',
+      content: 'Aniruddha Rao',
+    },
+    {
+      pageSlug: 'global',
+      sectionKey: 'header',
+      blockKey: 'brand_subtitle',
+      content: 'Data & Full-Stack',
+    },
     {
       pageSlug: 'home',
       sectionKey: 'hero',
       blockKey: 'intro_lead',
       content:
-        'Building full-stack web applications, native Android apps, enterprise CRM and workflow platforms, scalable PostgreSQL architectures, cloud deployments, and industrial AI & computer vision systems.',
+        'Building full-stack web applications, data engineering workflows, enterprise CRM and operations platforms, scalable PostgreSQL architectures, cloud deployments, and industrial computer vision systems.',
     },
     {
       pageSlug: 'home',
       sectionKey: 'specializations',
       blockKey: 'section_description',
       content:
-        'Combining full-stack web engineering, native Android development, relational database architecture, cloud infrastructure, and applied AI & computer vision.',
+        'Combining full-stack software engineering, data engineering, relational database architecture, cloud infrastructure, and industrial machine learning & computer vision.',
     },
     {
       pageSlug: 'projects',
