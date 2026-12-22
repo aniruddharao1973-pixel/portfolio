@@ -36,15 +36,15 @@ export function TracingBeam({ children, className = '' }) {
 
   return (
     <div ref={containerRef} className={`relative w-full ${className}`}>
-      {/* Left vertical tracing beam (visible on md+) */}
-      <div className="hidden md:block absolute -left-2 lg:-left-6 top-2 bottom-2 w-8 pointer-events-none">
-        <div className="w-3.5 h-3.5 rounded-full bg-white border-2 border-cobalt shadow-[0_0_0_4px_rgba(0,113,227,0.12)] ml-[9px]" />
+      {/* Left vertical tracing beam (responsive on mobile, tablet, and desktop) */}
+      <div className="absolute -left-1 md:-left-2 lg:-left-6 top-2 bottom-2 w-6 md:w-8 pointer-events-none">
+        <div className="w-3 h-3 md:w-3.5 md:h-3.5 rounded-full bg-white border-2 border-cobalt shadow-[0_0_0_4px_rgba(0,113,227,0.12)] ml-[6px] md:ml-[9px]" />
 
         <svg
           viewBox={`0 0 24 ${svgHeight}`}
           width="24"
           height={svgHeight}
-          className="ml-1 block"
+          className="md:ml-1 block"
           aria-hidden="true"
         >
           <path
@@ -80,7 +80,7 @@ export function TracingBeam({ children, className = '' }) {
         </svg>
       </div>
 
-      <div ref={contentRef} className="md:pl-8">
+      <div ref={contentRef} className="pl-6 md:pl-8">
         {children}
       </div>
     </div>

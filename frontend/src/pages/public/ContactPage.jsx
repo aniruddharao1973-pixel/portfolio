@@ -1,17 +1,23 @@
-import { useState } from 'react';
-import { Mail, MapPin, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Mail, MapPin, ExternalLink, CheckCircle2, RotateCcw } from 'lucide-react';
 import { contactApi } from '../../services/api.js';
 import { useSite } from '../../context/SiteContext.jsx';
 import { usePageContent } from '../../hooks/usePageContent.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { SectionHeader } from '../../components/common/SectionHeader.jsx';
 import { EditableBlock } from '../../components/cms/EditableBlock.jsx';
-import { StatefulButton } from '../../components/ui/StatefulButton.jsx';
+import {
+  PaperFoldStage,
+  PaperPlaneActionButton,
+  PaperPlaneInBoxFlight,
+} from '../../components/ui/PaperPlaneSend.jsx';
 
 export function ContactPage() {
   const { profile, settings, socialLinks } = useSite();
   const { getBlock, updateBlockState } = usePageContent('contact');
   const toast = useToast();
+  const prefersReducedMotion = useReducedMotion();
 
   const eyebrow = getBlock('header', 'eyebrow', 'GET IN TOUCH');
   const heading = getBlock('header', 'heading', 'Start an Engineering Conversation');
@@ -26,31 +32,130 @@ export function ContactPage() {
     message: '',
     website: '',
   });
-  const [submitting, setSubmitting] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [buttonStatus, setButtonStatus] = useState('idle');
+  // 'idle' | 'submitting' | 'folding' | 'flying' | 'sent'
+  const [phase, setPhase] = useState('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [lastSent, setLastSent] = useState({ name: '', subject: '', message: '' });
+  const [flightBox, setFlightBox] = useState(null);
+  const [pulseKey, setPulseKey] = useState(0);
+
+  const cardRef = useRef(null);
+  const formRef = useRef(null);
+  const stageRef = useRef(null);
+  const sendButtonRef = useRef(null);
+  const timersRef = useRef([]);
 
   const email = profile?.email || settings?.contactEmail || '';
   const location = profile?.location || settings?.contactLocation || '';
   const visibleSocials = socialLinks.filter((s) => s.url && s.url.trim().length > 0);
 
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  useEffect(() => () => clearTimers(), []);
+
+  const buttonStatus =
+    phase === 'idle' ? 'idle' : phase === 'sent' ? 'sent' : 'sending';
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitting(true);
-    setButtonStatus('loading');
+    if (phase !== 'idle') return;
+
+    clearTimers();
+    setErrorMsg('');
+    setPhase('submitting');
+
+    const snapshot = {
+      name: form.name.trim(),
+      subject: form.subject.trim(),
+      message: form.message.trim(),
+    };
+
     try {
       await contactApi.submit(form);
-      setSent(true);
-      setButtonStatus('success');
+      setLastSent(snapshot);
       setForm({ name: '', email: '', subject: '', message: '', website: '' });
-      toast.success('Enquiry submitted and recorded successfully.');
-      setTimeout(() => setButtonStatus('idle'), 3500);
+
+      if (prefersReducedMotion) {
+        setPulseKey((k) => k + 1);
+        setPhase('sent');
+        toast.success('Enquiry submitted and recorded successfully.');
+        return;
+      }
+
+      // 1. Fold message into origami paper airplane inside the enquiry card
+      setPhase('folding');
+
+      // 2. Measure card-local coordinates and fly strictly inside the card to the Send button
+      timersRef.current.push(
+        window.setTimeout(() => {
+          const cardRect = cardRef.current?.getBoundingClientRect();
+          const stageRect = stageRef.current?.getBoundingClientRect();
+          const btnRect = sendButtonRef.current?.getBoundingClientRect();
+
+          if (cardRect && cardRect.width > 0 && cardRect.height > 0) {
+            const start = stageRect
+              ? {
+                  x: stageRect.left - cardRect.left + stageRect.width / 2,
+                  y: stageRect.top - cardRect.top + stageRect.height * 0.44,
+                }
+              : {
+                  x: cardRect.width / 2,
+                  y: cardRect.height * 0.38,
+                };
+
+            const target = btnRect
+              ? {
+                  x: btnRect.left - cardRect.left + btnRect.width / 2,
+                  y: btnRect.top - cardRect.top + btnRect.height / 2,
+                }
+              : {
+                  x: cardRect.width - 104,
+                  y: cardRect.height - 44,
+                };
+
+            setFlightBox({
+              width: cardRect.width,
+              height: cardRect.height,
+              start,
+              target,
+            });
+            setPhase('flying');
+          } else {
+            setPulseKey((k) => k + 1);
+            setPhase('sent');
+            toast.success('Enquiry submitted and recorded successfully.');
+          }
+        }, 600)
+      );
     } catch (err) {
-      setButtonStatus('idle');
-      toast.error(err.message || 'Unable to send enquiry.');
-    } finally {
-      setSubmitting(false);
+      setPhase('idle');
+      const message = err?.message || 'Unable to send enquiry. Please try again.';
+      setErrorMsg(message);
+      toast.error(message);
     }
+  };
+
+  const handlePlaneLanded = () => {
+    setPulseKey((k) => k + 1);
+    setPhase('sent');
+    toast.success('Enquiry submitted and recorded successfully.');
+  };
+
+  const handleKeyDown = (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && phase === 'idle') {
+      e.preventDefault();
+      formRef.current?.requestSubmit();
+    }
+  };
+
+  const handleReset = () => {
+    clearTimers();
+    setErrorMsg('');
+    setFlightBox(null);
+    setPhase('idle');
   };
 
   return (
@@ -62,7 +167,7 @@ export function ContactPage() {
         onBlockUpdated={updateBlockState}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <aside className="lg:col-span-5 space-y-6">
           <div className="bento-tile p-7 sm:p-8 space-y-5">
             <h2 className="font-display text-lg font-semibold text-ink pb-3 border-b border-black/[0.06]">
@@ -109,7 +214,7 @@ export function ContactPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-xs font-medium text-ink hover:text-cobalt"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-xs font-medium text-ink hover:text-cobalt hover:border-cobalt/40 transition-colors"
                     >
                       <span>{link.label}</span>
                       <ExternalLink className="w-3 h-3 text-muted" />
@@ -122,108 +227,228 @@ export function ContactPage() {
         </aside>
 
         <div className="lg:col-span-7">
-          <div className="arch-card p-7 sm:p-9 space-y-6">
-            <EditableBlock
-              block={formHeading.block}
-              value={formHeading.value}
-              as="h2"
-              className="font-display text-xl font-semibold text-ink pb-3 border-b border-black/[0.06]"
-              onUpdated={updateBlockState}
-            />
-
-            {sent && (
-              <div className="p-4 bg-emerald-50 border border-emerald/25 rounded-[16px] flex items-center gap-3 text-sm text-ink">
-                <CheckCircle2 className="w-5 h-5 text-emerald shrink-0" />
-                <span>Thank you — your message has been stored and will be reviewed shortly.</span>
-              </div>
+          <form
+            ref={(el) => {
+              cardRef.current = el;
+              formRef.current = el;
+            }}
+            onSubmit={handleSubmit}
+            onKeyDown={handleKeyDown}
+            className="relative arch-card overflow-hidden flex flex-col justify-between"
+          >
+            {/* Paper airplane flight stays strictly INSIDE this card and lands on the Send button */}
+            {phase === 'flying' && flightBox && (
+              <PaperPlaneInBoxFlight flightBox={flightBox} onLanded={handlePlaneLanded} />
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="hidden" aria-hidden="true">
-                <label htmlFor="contact-website">Website</label>
-                <input
-                  id="contact-website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={form.website}
-                  onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="eyebrow-label block" htmlFor="contact-name">
-                    Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    minLength={2}
-                    value={form.name}
-                    onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                    className="arch-input"
-                    placeholder="Your name"
+            {/* Upper Card Content: Form -> Fold Stage -> Sent Confirmation */}
+            <AnimatePresence mode="wait" initial={false}>
+              {phase === 'folding' || phase === 'flying' ? (
+                <motion.div
+                  key="paper-fold-stage"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <PaperFoldStage
+                    stageRef={stageRef}
+                    phase={phase}
+                    name={lastSent.name}
+                    subject={lastSent.subject}
+                    message={lastSent.message}
                   />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="eyebrow-label block" htmlFor="contact-email">
-                    Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                    className="arch-input"
-                    placeholder="you@company.com"
+                </motion.div>
+              ) : phase === 'sent' ? (
+                <motion.div
+                  key="sent-confirmation"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="min-h-[300px] sm:min-h-[340px] px-7 sm:px-9 py-10 flex flex-col items-center justify-center text-center space-y-4"
+                >
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald/20 text-emerald flex items-center justify-center shadow-sm">
+                    <CheckCircle2 className="w-7 h-7" />
+                  </div>
+
+                  <div className="space-y-2 max-w-md">
+                    <p className="eyebrow-label text-emerald">ENQUIRY DELIVERED</p>
+                    <h2 className="font-display text-2xl font-semibold text-ink">
+                      Thank you{lastSent.name ? `, ${lastSent.name}` : ''}.
+                    </h2>
+                    <p className="text-sm text-muted leading-relaxed">
+                      Your enquiry
+                      {lastSent.subject ? ` regarding “${lastSent.subject}”` : ''} has been
+                      recorded successfully. I will get back to you soon.
+                    </p>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="enquiry-fields"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="p-7 sm:p-9 pb-6 space-y-6"
+                >
+                  <EditableBlock
+                    block={formHeading.block}
+                    value={formHeading.value}
+                    as="h2"
+                    className="font-display text-xl font-semibold text-ink pb-3 border-b border-black/[0.06]"
+                    onUpdated={updateBlockState}
                   />
-                </div>
-              </div>
 
-              <div className="space-y-1.5">
-                <label className="eyebrow-label block" htmlFor="contact-subject">
-                  Subject
-                </label>
-                <input
-                  id="contact-subject"
-                  type="text"
-                  required
-                  minLength={3}
-                  value={form.subject}
-                  onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
-                  className="arch-input"
-                  placeholder="Collaboration, Data Engineering, Full-Stack Role..."
-                />
-              </div>
+                  {errorMsg && (
+                    <div
+                      role="alert"
+                      className="px-4 py-3 rounded-2xl bg-red-50 border border-red-200/80 text-xs font-medium text-crimson"
+                    >
+                      {errorMsg}
+                    </div>
+                  )}
 
-              <div className="space-y-1.5">
-                <label className="eyebrow-label block" htmlFor="contact-message">
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  required
-                  minLength={10}
-                  rows={5}
-                  value={form.message}
-                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                  className="arch-input resize-y"
-                  placeholder="Share project context, timeline, or enquiry details..."
-                />
-              </div>
+                  <div className="space-y-4">
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.website}
+                        onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
+                      />
+                    </div>
 
-              <StatefulButton
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="eyebrow-label block" htmlFor="contact-name">
+                          Name
+                        </label>
+                        <input
+                          id="contact-name"
+                          type="text"
+                          required
+                          minLength={2}
+                          disabled={phase === 'submitting'}
+                          value={form.name}
+                          onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                          className="arch-input"
+                          placeholder="Your name"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="eyebrow-label block" htmlFor="contact-email">
+                          Email
+                        </label>
+                        <input
+                          id="contact-email"
+                          type="email"
+                          required
+                          disabled={phase === 'submitting'}
+                          value={form.email}
+                          onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                          className="arch-input"
+                          placeholder="you@company.com"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="eyebrow-label block" htmlFor="contact-subject">
+                        Subject
+                      </label>
+                      <input
+                        id="contact-subject"
+                        type="text"
+                        required
+                        minLength={3}
+                        disabled={phase === 'submitting'}
+                        value={form.subject}
+                        onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
+                        className="arch-input"
+                        placeholder="Full-Stack Role, Android App, Industrial AI Collaboration..."
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="eyebrow-label block" htmlFor="contact-message">
+                        Message
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        required
+                        minLength={10}
+                        rows={5}
+                        disabled={phase === 'submitting'}
+                        value={form.message}
+                        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                        className="arch-input resize-y"
+                        placeholder="Share project context, timeline, or enquiry details..."
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Persistent Bottom Action Bar inside the box so the plane lands directly on the Send button */}
+            <div className="relative z-20 px-7 sm:px-9 py-4 bg-structural/50 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3">
+              <AnimatePresence mode="wait" initial={false}>
+                {phase === 'idle' ? (
+                  <motion.span
+                    key="hint"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="text-xs text-subtle select-none"
+                  >
+                    Ctrl / ⌘ + Enter to send
+                  </motion.span>
+                ) : phase === 'sent' ? (
+                  <motion.button
+                    key="reset-btn"
+                    type="button"
+                    onClick={handleReset}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.18 }}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-cobalt hover:underline focus:outline-none"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Send Another Enquiry</span>
+                  </motion.button>
+                ) : (
+                  <motion.span
+                    key="sending-status"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="text-xs font-medium text-muted"
+                  >
+                    {phase === 'flying'
+                      ? 'Delivering enquiry...'
+                      : phase === 'folding'
+                        ? 'Preparing enquiry...'
+                        : 'Submitting enquiry...'}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+
+              <PaperPlaneActionButton
+                buttonRef={sendButtonRef}
                 status={buttonStatus}
                 idleLabel={submitLabel.value || 'Send Enquiry'}
-                loadingLabel="Sending..."
-                successLabel="Enquiry Sent"
-                disabled={submitting}
+                pulseKey={pulseKey}
               />
-            </form>
-          </div>
+            </div>
+          </form>
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ export function AuthProvider({ children }) {
 
   const checkSession = useCallback(async () => {
     try {
-      const res = await authApi.me();
+      const res = await authApi.session();
       setAdmin(res.data || null);
     } catch {
       setAdmin(null);

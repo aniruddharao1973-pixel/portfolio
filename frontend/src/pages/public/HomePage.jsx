@@ -109,9 +109,8 @@ export function HomePage() {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-60" />
                     )}
                     <span
-                      className={`relative inline-flex rounded-full h-2 w-2 ${
-                        profile?.isAvailable !== false ? 'bg-emerald' : 'bg-ochre'
-                      }`}
+                      className={`relative inline-flex rounded-full h-2 w-2 ${profile?.isAvailable !== false ? 'bg-emerald' : 'bg-ochre'
+                        }`}
                     />
                   </span>
                   <EditableProfileField

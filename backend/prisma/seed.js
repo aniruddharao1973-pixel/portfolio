@@ -1,90 +1,19 @@
 import { prisma } from '../src/config/prisma.js';
 import { bootstrapAdmin } from '../src/scripts/bootstrapAdmin.js';
+import {
+  GITHUB_PROFILE_URL,
+  GITHUB_USERNAME,
+  VERIFIED_PROJECTS,
+  VERIFIED_SKILL_CATEGORIES,
+  VERIFIED_SPECIALIZATIONS,
+} from '../src/scripts/syncPortfolioContent.js';
 
-const SPECIALIZATIONS = [
-  'Full-Stack Application Development',
-  'Data Engineering',
-  'Manufacturing Automation',
-  'Industrial Analytics',
-  'Database Development',
-  'Artificial Intelligence',
-  'Predictive Analytics',
-  'Cloud Technologies',
-  'Software Engineering',
-];
+const SPECIALIZATIONS = VERIFIED_SPECIALIZATIONS;
 
-const SKILL_CATEGORIES = [
-  {
-    name: 'Programming Languages',
-    slug: 'programming-languages',
-    description: 'Core languages used across systems, data pipelines, and web applications.',
-    order: 1,
-    skills: ['Python', 'JavaScript', 'SQL', 'Java', 'C++'],
-  },
-  {
-    name: 'Frontend Development',
-    slug: 'frontend-development',
-    description: 'Modern client-side interfaces, styling systems, and build tooling.',
-    order: 2,
-    skills: ['React', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite'],
-  },
-  {
-    name: 'Backend Development',
-    slug: 'backend-development',
-    description: 'REST APIs, application servers, and high-performance services.',
-    order: 3,
-    skills: ['Node.js', 'Express.js', 'FastAPI'],
-  },
-  {
-    name: 'Databases',
-    slug: 'databases',
-    description: 'Relational database design, modeling, querying, and ORM management.',
-    order: 4,
-    skills: ['PostgreSQL', 'Microsoft SQL Server', 'MySQL', 'Prisma ORM'],
-  },
-  {
-    name: 'Data Engineering',
-    slug: 'data-engineering',
-    description: 'Automated ingestion, transformation pipelines, and orchestration workflows.',
-    order: 5,
-    skills: ['ETL', 'Data Pipelines', 'Data Transformation', 'Azure Data Factory', 'Azure Logic Apps'],
-  },
-  {
-    name: 'Data Analytics',
-    slug: 'data-analytics',
-    description: 'Operational reporting, analytical modeling, and business intelligence.',
-    order: 6,
-    skills: ['Power BI'],
-  },
-  {
-    name: 'AI / Machine Learning',
-    slug: 'ai-machine-learning',
-    description: 'Applied computer vision, predictive modeling, and LLM system integration.',
-    order: 7,
-    skills: ['Computer Vision', 'Predictive Analytics', 'AI Integration', 'LLM Integration'],
-  },
-  {
-    name: 'Cloud Technologies',
-    slug: 'cloud-technologies',
-    description: 'Cloud infrastructure, managed services, and virtual machine deployments.',
-    order: 8,
-    skills: ['Microsoft Azure'],
-  },
-  {
-    name: 'DevOps & Development Tools',
-    slug: 'devops-development-tools',
-    description: 'Version control, containerization, and process supervision.',
-    order: 9,
-    skills: ['Git', 'GitHub', 'PM2', 'Docker'],
-  },
-  {
-    name: 'Other Technologies',
-    slug: 'other-technologies',
-    description: 'Additional engineering tools, industrial protocols, and supporting platforms.',
-    order: 10,
-    skills: [],
-  },
-];
+const SKILL_CATEGORIES = VERIFIED_SKILL_CATEGORIES.map((cat) => ({
+  ...cat,
+  skills: cat.skills.map((s) => (typeof s === 'string' ? { name: s, description: '' } : s)),
+}));
 
 const BLOG_CATEGORIES = [
   { name: 'Data Engineering', slug: 'data-engineering', order: 1 },
@@ -500,7 +429,7 @@ async function seed() {
         'Database-driven engineering portfolio built with React, Node.js, Express, Prisma, and PostgreSQL.',
       contactEmail: '',
       contactLocation: '',
-      githubUsername: '',
+      githubUsername: GITHUB_USERNAME,
       sectionVisibility: {
         home: true,
         about: true,
@@ -660,24 +589,51 @@ async function seed() {
     });
 
     for (let i = 0; i < catSeed.skills.length; i += 1) {
-      const skillName = catSeed.skills[i];
+      const skillItem = catSeed.skills[i];
       await prisma.skill.upsert({
         where: {
           categoryId_name: {
             categoryId: category.id,
-            name: skillName,
+            name: skillItem.name,
           },
         },
         update: {},
         create: {
           categoryId: category.id,
-          name: skillName,
-          description: '',
+          name: skillItem.name,
+          description: skillItem.description || '',
           isVisible: true,
           order: i + 1,
         },
       });
     }
+  }
+
+  // Seed verified Projects
+  for (const proj of VERIFIED_PROJECTS) {
+    await prisma.project.upsert({
+      where: { slug: proj.slug },
+      update: {},
+      create: {
+        slug: proj.slug,
+        title: proj.title,
+        subtitle: proj.subtitle,
+        summary: proj.summary,
+        category: proj.category,
+        technologies: proj.technologies,
+        caseStudy: proj.caseStudy,
+        architectureNotes: proj.architectureNotes,
+        technicalDocs: proj.technicalDocs,
+        demoType: 'NONE',
+        demoConfig: {},
+        galleryAssetIds: [],
+        repositoryUrl: proj.repositoryUrl,
+        liveUrl: proj.liveUrl,
+        isFeatured: proj.isFeatured,
+        status: proj.status,
+        order: proj.order,
+      },
+    });
   }
 
   // Seed Blog Categories
@@ -709,16 +665,16 @@ async function seed() {
         {
           platform: 'GitHub',
           label: 'GitHub',
-          url: '',
+          url: GITHUB_PROFILE_URL,
           iconName: 'github',
-          isVisible: false,
+          isVisible: true,
           order: 2,
         },
       ],
     });
   }
 
-  console.log('Seed completed cleanly. Projects, Experience, Education, Certifications, Achievements, BlogPosts, and Hobbies remain empty.');
+  console.log('Seed completed cleanly with verified projects, consolidated skills, and GitHub profile.');
 }
 
 seed()

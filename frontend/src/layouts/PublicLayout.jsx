@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import {
   Menu,
   X,
   ArrowUp,
   ArrowUpRight,
+  ChevronRight,
   Github,
   Linkedin,
   Globe,
@@ -13,6 +14,13 @@ import {
   MapPin,
   Download,
   Layers,
+  Home,
+  User,
+  Briefcase,
+  Cpu,
+  FolderGit2,
+  GraduationCap,
+  BookOpen,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -29,9 +37,44 @@ function SocialIcon({ iconName }) {
   return <Globe className="w-4 h-4" />;
 }
 
-function BrandEmblem() {
+function NavRouteIcon({ path }) {
+  const p = (path || '').toLowerCase();
+  if (p === '/') return <Home className="w-4 h-4" />;
+  if (p.startsWith('/about')) return <User className="w-4 h-4" />;
+  if (p.startsWith('/experience')) return <Briefcase className="w-4 h-4" />;
+  if (p.startsWith('/skills')) return <Cpu className="w-4 h-4" />;
+  if (p.startsWith('/projects')) return <FolderGit2 className="w-4 h-4" />;
+  if (p.startsWith('/education')) return <GraduationCap className="w-4 h-4" />;
+  if (p.startsWith('/blog')) return <BookOpen className="w-4 h-4" />;
+  if (p.startsWith('/contact')) return <Mail className="w-4 h-4" />;
+  return <Layers className="w-4 h-4" />;
+}
+
+function resolvePageSurfaceClass(pathname) {
+  const p = (pathname || '/').toLowerCase();
+  if (p === '/') return 'bg-white';
+  if (p.startsWith('/projects')) return 'page-surface-projects';
+  if (p.startsWith('/skills')) return 'page-surface-skills';
+  if (p.startsWith('/about') || p.startsWith('/experience')) return 'page-surface-about';
+  if (p.startsWith('/contact')) return 'page-surface-contact';
+  if (p.startsWith('/github')) return 'page-surface-github';
+  if (
+    p.startsWith('/education') ||
+    p.startsWith('/certifications') ||
+    p.startsWith('/achievements')
+  ) {
+    return 'page-surface-credentials';
+  }
+  return 'page-surface-editorial';
+}
+
+function BrandEmblem({ dark = false }) {
   return (
-    <span className="w-8 h-8 rounded-[10px] bg-ink text-white flex items-center justify-center shrink-0 shadow-sm">
+    <span
+      className={`w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 shadow-sm ${
+        dark ? 'bg-cobalt text-white' : 'bg-ink text-white'
+      }`}
+    >
       <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <polygon points="12 2 2 7 12 12 22 7 12 2" />
         <polyline points="2 12 12 17 22 12" />
@@ -53,7 +96,24 @@ export function PublicLayout() {
     isEditMode,
   } = useSite();
   const { isAuthenticated } = useAuth();
+  const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
 
   const { scrollYProgress } = useScroll();
   const headerProgress = useSpring(scrollYProgress, {
@@ -173,29 +233,6 @@ export function PublicLayout() {
           </button>
         </div>
 
-        {mobileOpen && (
-          <div className="lg:hidden border-t border-black/[0.06] bg-white/95 backdrop-blur-xl">
-            <div className="container-editorial py-5 flex flex-col gap-2">
-              {(navigation.header || []).map((item) => (
-                <EditableNavItem
-                  key={item.id}
-                  item={item}
-                  onClick={() => setMobileOpen(false)}
-                  className="block px-3.5 py-2 rounded-xl text-sm font-medium text-muted hover:text-ink hover:bg-structural"
-                  activeClassName="!bg-structural !text-cobalt !font-semibold"
-                />
-              ))}
-              <Link
-                to="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="arch-btn-primary text-xs w-full mt-2"
-              >
-                {headerCta.value}
-              </Link>
-            </div>
-          </div>
-        )}
-
         <motion.div
           style={{ scaleX: headerProgress, transformOrigin: '0% 50%' }}
           className="h-[2px] w-full bg-cobalt/85"
@@ -203,37 +240,248 @@ export function PublicLayout() {
         />
       </header>
 
-      <main className="flex-1">
-        <Outlet />
+      {/* Light Apple Liquid-Glass Framer Motion Mobile & Tablet Sidebar */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="lg:hidden fixed inset-0 z-50 flex justify-end">
+            {/* Soft Light Frosted Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 bg-slate-900/15 backdrop-blur-[6px]"
+            />
+
+            {/* Liquid Glass Slide-In Sheet */}
+            <motion.aside
+              initial={{ x: '100%', opacity: 0.6 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: '100%', opacity: 0.6 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              className="relative z-10 my-2.5 mr-2.5 w-[calc(100vw-2.5rem)] max-w-[324px] h-[calc(100dvh-1.25rem)] rounded-[28px] bg-white/70 backdrop-blur-2xl backdrop-saturate-150 border border-white/75 shadow-[0_24px_64px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,0.9)] text-ink flex flex-col justify-between overflow-hidden"
+            >
+              {/* Subtle Specular Glass Highlight */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -right-16 w-60 h-60 rounded-full opacity-75"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(0,113,227,0.16) 0%, rgba(147,197,253,0.12) 45%, rgba(255,255,255,0) 75%)',
+                }}
+              />
+
+              {/* Glass Brand Header */}
+              <div className="relative z-10 px-5 pt-5 pb-4 flex items-center justify-between gap-3 border-b border-white/60 bg-white/30">
+                <Link
+                  to="/"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 min-w-0"
+                >
+                  <BrandEmblem />
+                  <div className="min-w-0">
+                    <p className="font-display font-semibold text-[15px] text-ink truncate">
+                      {displayName || brandMark.value}
+                    </p>
+                    <p className="text-[11px] font-medium text-ink/60 truncate">
+                      {brandSubtitle.value}
+                    </p>
+                  </div>
+                </Link>
+
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="w-9 h-9 rounded-full bg-white/75 hover:bg-white border border-white/80 shadow-sm flex items-center justify-center text-ink transition-colors shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </motion.button>
+              </div>
+
+              {/* Staggered Framer Motion Glass Navigation List (no numbers) */}
+              <motion.nav
+                aria-label="Mobile navigation"
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: {
+                      staggerChildren: 0.04,
+                      delayChildren: 0.05,
+                    },
+                  },
+                }}
+                className="relative z-10 flex-1 overflow-y-auto px-4 py-4 space-y-1.5 no-scrollbar"
+              >
+                <p className="px-2.5 pb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">
+                  Navigation
+                </p>
+
+                {(navigation.header || []).map((item) => {
+                  const isActive =
+                    item.path === '/' ? pathname === '/' : pathname.startsWith(item.path);
+                  return (
+                    <motion.div
+                      key={item.id}
+                      variants={{
+                        hidden: { opacity: 0, x: 18 },
+                        visible: {
+                          opacity: 1,
+                          x: 0,
+                          transition: {
+                            type: 'spring',
+                            stiffness: 340,
+                            damping: 28,
+                          },
+                        },
+                      }}
+                    >
+                      <motion.div whileTap={{ scale: 0.98 }}>
+                        <Link
+                          to={item.path}
+                          onClick={() => setMobileOpen(false)}
+                          className={`group/sidebar relative flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium transition-colors ${
+                            isActive
+                              ? 'text-cobalt font-semibold'
+                              : 'text-ink/85 hover:text-ink hover:bg-white/45'
+                          }`}
+                        >
+                          {isActive && (
+                            <motion.span
+                              layoutId="mobileSidebarActivePill"
+                              transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                              className="absolute inset-0 rounded-2xl bg-white/90 border border-white shadow-[0_6px_20px_-6px_rgba(0,113,227,0.22),inset_0_1px_0_rgba(255,255,255,1)]"
+                            />
+                          )}
+
+                          <span className="relative z-10 flex items-center gap-3 min-w-0">
+                            <span
+                              className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 ${
+                                isActive
+                                  ? 'bg-cobalt text-white shadow-sm'
+                                  : 'bg-white/75 border border-white/80 text-ink/70 group-hover/sidebar:bg-white group-hover/sidebar:text-cobalt shadow-[0_2px_8px_rgba(15,23,42,0.05)]'
+                              }`}
+                            >
+                              <NavRouteIcon path={item.path} />
+                            </span>
+                            <span className="truncate transition-transform duration-150 group-hover/sidebar:translate-x-0.5">
+                              {item.label}
+                            </span>
+                          </span>
+
+                          <ChevronRight
+                            className={`relative z-10 w-4 h-4 shrink-0 transition-transform duration-150 group-hover/sidebar:translate-x-0.5 ${
+                              isActive ? 'text-cobalt' : 'text-ink/35 group-hover/sidebar:text-ink/60'
+                            }`}
+                          />
+                        </Link>
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
+              </motion.nav>
+
+              {/* Frosted Glass Footer Section */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28, delay: 0.14 }}
+                className="relative z-10 p-4 bg-white/45 border-t border-white/65 space-y-3"
+              >
+                {profile?.availabilityStatus && (
+                  <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/75 border border-white/85 shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
+                    <span className="relative flex h-2 w-2 mt-1 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-60" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald" />
+                    </span>
+                    <p className="text-[11.5px] font-medium text-ink/85 leading-snug">
+                      {profile.availabilityStatus}
+                    </p>
+                  </div>
+                )}
+
+                <div className="flex items-center gap-2">
+                  {visibleSocials.map((link) => (
+                    <a
+                      key={link.id}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/80 hover:bg-white border border-white/90 text-xs font-medium text-ink hover:text-cobalt shadow-sm transition-colors shrink-0"
+                    >
+                      <SocialIcon iconName={link.iconName || link.platform} />
+                      <span>{link.label}</span>
+                    </a>
+                  ))}
+
+                  <Link
+                    to="/contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 arch-btn-primary text-xs py-2.5 shadow-[0_8px_20px_-6px_rgba(0,113,227,0.45)]"
+                  >
+                    <span>{headerCta.value}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </motion.div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <main className={`flex-1 transition-colors duration-300 ${resolvePageSurfaceClass(pathname)}`}>
+        <motion.div
+          key={pathname}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
-      {/* Redesigned Apple.in / Google Products Light Footer */}
-      <footer className="bg-structural border-t border-black/[0.06] mt-24 text-ink">
-        <div className="container-editorial pt-12 pb-24 md:pb-28 space-y-14">
+      {/* High-Contrast Midnight Slate Footer (Desktop, Tablet & Mobile) */}
+      <footer className="relative bg-[#0B1120] border-t border-white/[0.08] text-white overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[320px] opacity-40"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(0,113,227,0.28) 0%, rgba(79,70,229,0.12) 45%, rgba(11,17,32,0) 75%)',
+          }}
+        />
+
+        <div className="container-editorial relative z-10 pt-12 pb-24 md:pb-28 space-y-12">
           {/* Elevated Pre-Footer Showcase Bento Card */}
-          <div className="relative overflow-hidden bg-white rounded-[32px] border border-black/[0.06] shadow-bento p-8 sm:p-12">
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#131C31] via-[#111827] to-[#0F172A] rounded-[28px] sm:rounded-[32px] border border-white/[0.1] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.65)] p-7 sm:p-11">
             <div
-              className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-70"
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-80"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(0,113,227,0.12) 0%, rgba(24,128,56,0.05) 55%, rgba(255,255,255,0) 75%)',
+                  'radial-gradient(circle, rgba(0,113,227,0.24) 0%, rgba(16,185,129,0.10) 55%, rgba(15,23,42,0) 75%)',
               }}
             />
 
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
               <div className="space-y-3 max-w-2xl">
                 <EditableBlock
                   block={footerEyebrow.block}
                   value={footerEyebrow.value}
                   as="p"
-                  className="eyebrow-label"
+                  className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]"
                   onUpdated={refreshSite}
                 />
                 <EditableBlock
                   block={footerHeadline.block}
                   value={footerHeadline.value}
                   as="h2"
-                  className="font-display text-2xl sm:text-4xl font-semibold text-ink leading-[1.12] tracking-[-0.03em]"
+                  className="font-display text-2xl sm:text-4xl font-semibold text-white leading-[1.12] tracking-[-0.03em]"
                   onUpdated={refreshSite}
                 />
                 <EditableBlock
@@ -241,7 +489,7 @@ export function PublicLayout() {
                   value={footerSummary.value}
                   as="p"
                   multiline
-                  className="text-sm sm:text-base text-muted leading-relaxed"
+                  className="text-sm sm:text-base text-slate-300 leading-relaxed"
                   onUpdated={refreshSite}
                 />
               </div>
@@ -252,12 +500,19 @@ export function PublicLayout() {
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 {activeResume ? (
-                  <a href="/api/resume/download" className="arch-btn-secondary" download>
+                  <a
+                    href="/api/resume/download"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium bg-white/10 text-white rounded-full border border-white/15 hover:bg-white/15 transition-all"
+                    download
+                  >
                     <Download className="w-4 h-4" />
                     <span>Resume PDF</span>
                   </a>
                 ) : (
-                  <Link to="/skills" className="arch-btn-secondary">
+                  <Link
+                    to="/skills"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium bg-white/10 text-white rounded-full border border-white/15 hover:bg-white/15 transition-all"
+                  >
                     <Layers className="w-4 h-4" />
                     <span>Explore Stack</span>
                   </Link>
@@ -266,14 +521,15 @@ export function PublicLayout() {
             </div>
           </div>
 
-          {/* 4-Column Apple.in Directory Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 px-1">
-            <div className="lg:col-span-4 space-y-4">
-              <div className="flex items-center gap-2.5">
-                <BrandEmblem />
-                <div>
+          {/* Dark-Glass Bento Directory Grid (Mobile, Tablet & Desktop) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8">
+            {/* Identity & Availability */}
+            <div className="lg:col-span-4 bg-white/[0.04] rounded-[24px] border border-white/[0.08] p-6 space-y-4">
+              <div className="flex items-center gap-3">
+                <BrandEmblem dark />
+                <div className="min-w-0">
                   {(displayName || isEditMode) && (
-                    <p className="font-display font-semibold text-base text-ink">
+                    <p className="font-display font-semibold text-base text-white truncate">
                       <EditableProfileField
                         field="fullName"
                         label="Personal Name"
@@ -282,7 +538,7 @@ export function PublicLayout() {
                       />
                     </p>
                   )}
-                  <p className="text-xs font-medium text-muted">
+                  <p className="text-xs font-medium text-slate-300 leading-snug">
                     <EditableProfileField
                       field="designation"
                       label="Professional Designation"
@@ -293,88 +549,99 @@ export function PublicLayout() {
               </div>
 
               {profile?.availabilityStatus && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-xs font-medium text-ink shadow-sm">
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      profile?.isAvailable !== false ? 'bg-emerald' : 'bg-ochre'
-                    }`}
-                  />
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#10B981]/10 border border-[#34D399]/25 text-xs font-medium text-[#A7F3D0] leading-snug">
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    {profile?.isAvailable !== false && (
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34D399] opacity-65" />
+                    )}
+                    <span
+                      className={`relative inline-flex rounded-full h-2 w-2 ${
+                        profile?.isAvailable !== false ? 'bg-[#34D399]' : 'bg-amber-400'
+                      }`}
+                    />
+                  </span>
                   <span>{profile.availabilityStatus}</span>
                 </div>
               )}
 
               {contactLocation && (
-                <p className="flex items-center gap-1.5 text-xs text-muted">
-                  <MapPin className="w-3.5 h-3.5 text-subtle" />
+                <p className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                   <span>{contactLocation}</span>
                 </p>
               )}
             </div>
 
-            <div className="lg:col-span-2 space-y-3">
-              <h3 className="text-xs font-semibold text-ink tracking-wide">Portfolio</h3>
-              <ul className="space-y-2 text-[13px]">
-                {footerColPrimary.map((item) => (
-                  <li key={item.id}>
-                    <EditableNavItem
-                      item={item}
-                      className="text-muted hover:text-ink transition-colors"
-                      activeClassName="!text-cobalt font-medium"
-                    />
-                  </li>
-                ))}
-              </ul>
+            {/* Portfolio & Explore side-by-side 2-column dark-glass card */}
+            <div className="lg:col-span-4 grid grid-cols-2 gap-6 bg-white/[0.04] rounded-[24px] border border-white/[0.08] p-6">
+              <div className="space-y-3">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
+                  Portfolio
+                </h3>
+                <ul className="space-y-2.5 text-[13px]">
+                  {footerColPrimary.map((item) => (
+                    <li key={item.id}>
+                      <EditableNavItem
+                        item={item}
+                        className="text-slate-300 hover:text-white transition-colors"
+                        activeClassName="!text-[#60A5FA] font-semibold"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
+                  Explore
+                </h3>
+                <ul className="space-y-2.5 text-[13px]">
+                  {footerColSecondary.map((item) => (
+                    <li key={item.id}>
+                      <EditableNavItem
+                        item={item}
+                        className="text-slate-300 hover:text-white transition-colors"
+                        activeClassName="!text-[#60A5FA] font-semibold"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <div className="lg:col-span-2 space-y-3">
-              <h3 className="text-xs font-semibold text-ink tracking-wide">Explore</h3>
-              <ul className="space-y-2 text-[13px]">
-                {footerColSecondary.map((item) => (
-                  <li key={item.id}>
-                    <EditableNavItem
-                      item={item}
-                      className="text-muted hover:text-ink transition-colors"
-                      activeClassName="!text-cobalt font-medium"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:col-span-4 space-y-3">
-              <h3 className="text-xs font-semibold text-ink tracking-wide">Connect</h3>
-              <div className="space-y-2.5 text-[13px]">
+            {/* Connect */}
+            <div className="lg:col-span-4 bg-white/[0.04] rounded-[24px] border border-white/[0.08] p-6 space-y-4">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
+                Connect
+              </h3>
+              <div className="space-y-3 text-[13px]">
                 {contactEmail && (
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="inline-flex items-center gap-2 text-muted hover:text-cobalt transition-colors"
+                    className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors break-all"
                   >
-                    <Mail className="w-4 h-4" />
+                    <Mail className="w-4 h-4 shrink-0 text-[#60A5FA]" />
                     <span>{contactEmail}</span>
                   </a>
                 )}
 
-                {visibleSocials.length > 0 && (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {visibleSocials.map((link) => (
-                      <a
-                        key={link.id}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.06] text-xs font-medium text-ink hover:border-cobalt hover:text-cobalt transition-colors shadow-sm"
-                      >
-                        <SocialIcon iconName={link.iconName || link.platform} />
-                        <span>{link.label}</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {visibleSocials.map((link) => (
+                    <a
+                      key={link.id}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.08] border border-white/[0.12] text-xs font-medium text-white hover:bg-white/[0.14] hover:border-[#60A5FA]/50 transition-colors"
+                    >
+                      <SocialIcon iconName={link.iconName || link.platform} />
+                      <span>{link.label}</span>
+                    </a>
+                  ))}
 
-                <div className="pt-1">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-cobalt hover:underline"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cobalt/20 border border-cobalt/40 text-xs font-semibold text-[#93C5FD] hover:bg-cobalt hover:text-white transition-colors"
                   >
                     <span>Send a direct enquiry</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -382,7 +649,7 @@ export function PublicLayout() {
                 </div>
 
                 {visibleSocials.length === 0 && isEditMode && (
-                  <p className="text-xs text-cobalt">
+                  <p className="text-xs text-[#60A5FA]">
                     Tip: Add LinkedIn &amp; GitHub URLs in Admin Settings → Social Links.
                   </p>
                 )}
@@ -391,8 +658,8 @@ export function PublicLayout() {
           </div>
 
           {/* Bottom Utility & Copyright Strip */}
-          <div className="pt-6 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
               <span>Copyright © {new Date().getFullYear()}</span>
               {displayName && <span>{displayName}.</span>}
               <EditableBlock
@@ -403,11 +670,11 @@ export function PublicLayout() {
               />
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center gap-3">
               {!isAuthenticated && (
                 <Link
                   to="/admin/login"
-                  className="text-xs text-subtle hover:text-ink transition-colors"
+                  className="px-3 py-1.5 rounded-full text-xs text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
                 >
                   Admin
                 </Link>
@@ -415,7 +682,7 @@ export function PublicLayout() {
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white border border-black/[0.07] rounded-full text-ink hover:border-cobalt transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white/[0.08] border border-white/[0.12] rounded-full text-white hover:bg-white/[0.15] transition-colors"
               >
                 <ArrowUp className="w-3.5 h-3.5" />
                 <EditableBlock

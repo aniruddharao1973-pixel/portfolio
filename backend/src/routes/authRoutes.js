@@ -5,6 +5,7 @@ import { prisma } from '../config/prisma.js';
 import { asyncHandler, AppError } from '../middleware/errorHandler.js';
 import {
   clearAdminCookie,
+  optionalAdmin,
   requireAdmin,
   setAdminCookie,
   signAdminToken,
@@ -66,6 +67,14 @@ router.post(
 router.post('/logout', (req, res) => {
   clearAdminCookie(res);
   res.json({ success: true, message: 'Signed out' });
+});
+
+router.get('/session', optionalAdmin, (req, res) => {
+  res.json({
+    success: true,
+    authenticated: Boolean(req.admin),
+    data: req.admin || null,
+  });
 });
 
 router.get(

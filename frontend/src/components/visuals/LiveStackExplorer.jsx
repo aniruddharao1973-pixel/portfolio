@@ -62,19 +62,20 @@ export function LiveStackExplorer() {
             </span>
           </div>
 
-          <div className="space-y-1 max-h-[310px] overflow-y-auto pr-1">
+          {/* Horizontal pill strip on mobile/tablet, vertical sidebar on desktop */}
+          <div className="flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto lg:overflow-x-visible lg:max-h-[310px] lg:overflow-y-auto no-scrollbar pb-1 lg:pb-0 lg:pr-1">
             <button
               type="button"
               onClick={() => setSelectedSlug('ALL')}
-              className={`w-full flex items-center justify-between px-3.5 py-2 rounded-[12px] text-xs font-medium transition-all ${
+              className={`shrink-0 lg:w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-full lg:rounded-[12px] text-xs font-medium whitespace-nowrap transition-all ${
                 selectedSlug === 'ALL'
                   ? 'bg-cobalt text-white shadow-sm'
-                  : 'text-ink hover:bg-black/[0.04]'
+                  : 'bg-white lg:bg-transparent border border-black/[0.06] lg:border-0 text-ink hover:bg-black/[0.04]'
               }`}
             >
-              <span className="inline-flex items-center gap-2">
-                <Layers className="w-3.5 h-3.5" />
-                <span>All Verified Stack</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 shrink-0" />
+                <span>All Stack</span>
               </span>
               <span
                 className={`font-mono text-[10px] px-2 py-0.5 rounded-full ${
@@ -92,16 +93,16 @@ export function LiveStackExplorer() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedSlug(cat.slug)}
-                  className={`w-full flex items-center justify-between px-3.5 py-2 rounded-[12px] text-xs font-medium transition-all text-left ${
+                  className={`shrink-0 lg:w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-full lg:rounded-[12px] text-xs font-medium whitespace-nowrap lg:whitespace-normal transition-all text-left ${
                     isSelected
                       ? 'bg-ink text-white shadow-sm'
-                      : 'text-muted hover:text-ink hover:bg-black/[0.04]'
+                      : 'bg-white lg:bg-transparent border border-black/[0.06] lg:border-0 text-muted hover:text-ink hover:bg-black/[0.04]'
                   }`}
                 >
-                  <span className="truncate pr-2">{cat.name}</span>
+                  <span className="lg:truncate lg:pr-2">{cat.name}</span>
                   <span
                     className={`font-mono text-[10px] px-2 py-0.5 rounded-full shrink-0 ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-white border border-black/[0.06] text-muted'
+                      isSelected ? 'bg-white/20 text-white' : 'bg-structural lg:bg-white border border-black/[0.06] text-muted'
                     }`}
                   >
                     {cat.skills.length}

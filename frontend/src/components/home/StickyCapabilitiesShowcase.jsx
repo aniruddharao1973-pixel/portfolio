@@ -28,9 +28,9 @@ const SPEC_META = [
     tint: 'rgba(0, 113, 227, 0.14)',
     glow: 'rgba(0, 113, 227, 0.18)',
     badge: 'bg-blue-50 text-[#0071E3] border-blue-200/80',
-    subtitle: 'Web Applications & APIs',
-    desc: 'End-to-end React, Node.js, Express, and FastAPI web applications built for responsiveness, maintainability, and optical clarity.',
-    tags: ['React', 'Node.js', 'Express', 'FastAPI'],
+    subtitle: 'Web Applications & REST APIs',
+    desc: 'End-to-end React.js, Vite, Tailwind CSS, Node.js, and Express.js applications engineered for responsiveness, clean architecture, and reliability.',
+    tags: ['React.js', 'Vite', 'Node.js', 'Express.js'],
     visual: 'fullstack',
   },
   {
@@ -39,9 +39,9 @@ const SPEC_META = [
     tint: 'rgba(24, 128, 56, 0.14)',
     glow: 'rgba(24, 128, 56, 0.18)',
     badge: 'bg-emerald-50 text-[#188038] border-emerald-200/80',
-    subtitle: 'ETL & Cloud Orchestration',
-    desc: 'Automated ingestion, schema cleansing, and resilient ETL pipelines orchestrated on cloud platforms for dependable analytics.',
-    tags: ['ETL', 'Azure Data Factory', 'Python', 'Data Pipelines'],
+    subtitle: 'CRM, Quotations & Operations',
+    desc: 'Enterprise workflow platforms featuring high-density AG Grid tables, Redux Toolkit state management, Socket.IO real-time updates, and Excel/PDF automation.',
+    tags: ['Redux Toolkit', 'AG Grid', 'Socket.IO', 'ExcelJS'],
     visual: 'pipeline',
   },
   {
@@ -50,21 +50,10 @@ const SPEC_META = [
     tint: 'rgba(217, 119, 6, 0.14)',
     glow: 'rgba(217, 119, 6, 0.18)',
     badge: 'bg-amber-50 text-[#D97706] border-amber-200/80',
-    subtitle: 'Shop-Floor & Workflow Systems',
-    desc: 'Connecting operational shop-floor systems with automated software workflows, telemetry ingestion, and real-time visibility.',
-    tags: ['Automation', 'Telemetry', 'Azure Logic Apps'],
+    subtitle: 'Native Android Applications',
+    desc: 'Declarative Android apps built with Kotlin, Jetpack Compose, Android SDK, Retrofit, and OkHttp, backed by JWT-secured REST APIs and Gradle CI.',
+    tags: ['Kotlin', 'Jetpack Compose', 'Retrofit', 'OkHttp'],
     visual: 'automation',
-  },
-  {
-    icon: Activity,
-    color: '#4F46E5',
-    tint: 'rgba(79, 70, 229, 0.14)',
-    glow: 'rgba(79, 70, 229, 0.18)',
-    badge: 'bg-indigo-50 text-indigo-600 border-indigo-200/80',
-    subtitle: 'Operational Intelligence',
-    desc: 'Transforming operational plant and process data into structured, actionable analytical views and executive dashboards.',
-    tags: ['Power BI', 'SQL', 'Industrial Analytics'],
-    visual: 'waveform',
   },
   {
     icon: Database,
@@ -73,8 +62,8 @@ const SPEC_META = [
     glow: 'rgba(15, 118, 110, 0.18)',
     badge: 'bg-teal-50 text-teal-700 border-teal-200/80',
     subtitle: 'Relational Modeling & Performance',
-    desc: 'Normalized relational modeling, query optimization, safe schema migrations, and clean Prisma ORM architecture.',
-    tags: ['PostgreSQL', 'SQL Server', 'MySQL', 'Prisma ORM'],
+    desc: 'Normalized relational database design, safe schema migrations, and type-safe Prisma ORM data access across PostgreSQL, MySQL, and SQLite.',
+    tags: ['PostgreSQL', 'Prisma ORM', 'MySQL', 'SQLite'],
     visual: 'database',
   },
   {
@@ -83,43 +72,43 @@ const SPEC_META = [
     tint: 'rgba(124, 58, 237, 0.14)',
     glow: 'rgba(124, 58, 237, 0.18)',
     badge: 'bg-violet-50 text-violet-600 border-violet-200/80',
-    subtitle: 'Applied Vision & LLMs',
-    desc: 'Integrating computer vision and LLM capabilities cleanly into practical, reliable software products.',
-    tags: ['Computer Vision', 'LLM Integration', 'AI Integration'],
+    subtitle: 'Visual Inspection, OCR & Vision',
+    desc: 'Industrial computer vision and AI pipelines for quality inspection, OCR, facial recognition, and real-time production monitoring via Server-Sent Events.',
+    tags: ['Ultralytics YOLO', 'OpenCV', 'PaddleOCR', 'InsightFace'],
     visual: 'neural',
   },
   {
-    icon: Layers,
+    icon: Activity,
     color: '#0284C7',
     tint: 'rgba(2, 132, 199, 0.14)',
     glow: 'rgba(2, 132, 199, 0.18)',
     badge: 'bg-sky-50 text-sky-600 border-sky-200/80',
-    subtitle: 'Forecasting & Modeling',
-    desc: 'Statistical modeling and forecasting pipelines turning historical signals into proactive engineering decisions.',
-    tags: ['Predictive Analytics', 'Python', 'Machine Learning'],
+    subtitle: 'Forecasting & Applied ML',
+    desc: 'Predictive analytics and machine learning services powered by Python, FastAPI, LightGBM, Scikit-learn, Pandas, NumPy, ONNX Runtime, and Ollama.',
+    tags: ['Python', 'FastAPI', 'LightGBM', 'Scikit-learn'],
     visual: 'trend',
   },
   {
-    icon: Cloud,
-    color: '#0071E3',
-    tint: 'rgba(0, 113, 227, 0.14)',
-    glow: 'rgba(0, 113, 227, 0.18)',
-    badge: 'bg-blue-50 text-[#0071E3] border-blue-200/80',
-    subtitle: 'Production Infrastructure',
-    desc: 'Cloud-hosted deployments, containerization, reverse proxies, and process supervision on Microsoft Azure.',
-    tags: ['Microsoft Azure', 'Docker', 'PM2', 'Nginx'],
-    visual: 'cloud',
+    icon: Layers,
+    color: '#4F46E5',
+    tint: 'rgba(79, 70, 229, 0.14)',
+    glow: 'rgba(79, 70, 229, 0.18)',
+    badge: 'bg-indigo-50 text-indigo-600 border-indigo-200/80',
+    subtitle: 'WebGL & Motion Choreography',
+    desc: 'Interactive 3D web experiences and fluid editorial interfaces crafted with Three.js, React Three Fiber, React Three Drei, and Framer Motion.',
+    tags: ['Three.js', 'React Three Fiber', 'Framer Motion'],
+    visual: 'waveform',
   },
   {
-    icon: Server,
+    icon: Cloud,
     color: '#1D1D1F',
     tint: 'rgba(29, 29, 31, 0.10)',
     glow: 'rgba(29, 29, 31, 0.12)',
     badge: 'bg-structural text-ink border-black/10',
-    subtitle: 'Architecture & Reliability',
-    desc: 'Maintainable architectures, clean version control, security hardening, and end-to-end full-stack QA.',
-    tags: ['Git', 'GitHub', 'System Architecture'],
-    visual: 'architecture',
+    subtitle: 'Cloud Hosting & CI/CD',
+    desc: 'Production deployments on Microsoft Azure VM with Nginx, PM2, Certbot SSL/TLS, IIS Reverse Proxy, and automated GitHub Actions pipelines.',
+    tags: ['Microsoft Azure VM', 'Nginx', 'PM2', 'GitHub Actions'],
+    visual: 'cloud',
   },
 ];
 
@@ -329,9 +318,11 @@ function RevealVisual({ type, color, hovered, reducedMotion, compact = false }) 
           <path d="M 110 40 L 210 40" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="5 5" />
           {!reducedMotion && (
             <motion.circle
-              cy="40"
-              r="5"
+              cx={110}
+              cy={40}
+              r={5}
               fill={color}
+              initial={{ cx: 110 }}
               animate={{ cx: [110, 210, 110] }}
               transition={{ duration: hovered ? 1.25 : 2.2, repeat: Infinity, ease: 'easeInOut' }}
             />
@@ -451,7 +442,7 @@ function RevealVisual({ type, color, hovered, reducedMotion, compact = false }) 
   if (type === 'cloud') {
     return (
       <div className="w-full h-full px-6 flex flex-wrap items-center justify-center gap-3 max-w-[420px] mx-auto">
-        {['Azure VM', 'Nginx TLS', 'Docker', 'PM2 Cluster'].map((node, i) => (
+        {['Azure VM', 'Nginx TLS', 'Certbot', 'PM2'].map((node, i) => (
           <motion.div
             key={node}
             animate={
@@ -517,7 +508,14 @@ function RevealVisual({ type, color, hovered, reducedMotion, compact = false }) 
   );
 }
 
-export function StickyCapabilitiesShowcase({
+export function StickyCapabilitiesShowcase(props) {
+  if (!Array.isArray(props.specializations) || props.specializations.length === 0) {
+    return null;
+  }
+  return <StickyCapabilitiesShowcaseInner {...props} />;
+}
+
+function StickyCapabilitiesShowcaseInner({
   specializations = [],
   eyebrowBlock,
   headingBlock,
@@ -545,6 +543,7 @@ export function StickyCapabilitiesShowcase({
   const { scrollYProgress } = useScroll({
     target: listContainerRef,
     offset: ['start center', 'end center'],
+    layoutEffect: false,
   });
   const railScaleY = useSpring(scrollYProgress, {
     stiffness: 180,
