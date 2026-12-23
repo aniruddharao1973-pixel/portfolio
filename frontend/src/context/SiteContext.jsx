@@ -4,6 +4,47 @@ import { useAuth } from './AuthContext.jsx';
 
 const SiteContext = createContext(null);
 
+const VERIFIED_DEFAULT_SOCIALS = [
+  {
+    id: 'default-github',
+    platform: 'GitHub',
+    label: 'GitHub',
+    url: 'https://github.com/aniruddharao1973-pixel',
+    iconName: 'github',
+    order: 1,
+  },
+  {
+    id: 'default-linkedin',
+    platform: 'LinkedIn',
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/aniruddh-v-a1610ni',
+    iconName: 'linkedin',
+    order: 2,
+  },
+  {
+    id: 'default-instagram',
+    platform: 'Instagram',
+    label: 'Instagram',
+    url: 'https://www.instagram.com/itsaniruddh16/',
+    iconName: 'instagram',
+    order: 3,
+  },
+];
+
+function mergeSocialLinks(apiLinks = []) {
+  const validApi = (apiLinks || []).filter((s) => s?.url && s.url.trim().length > 0);
+  const existingKeys = new Set(
+    validApi.map((s) => (s.iconName || s.platform || s.label || '').toLowerCase())
+  );
+  const merged = [...validApi];
+  for (const def of VERIFIED_DEFAULT_SOCIALS) {
+    if (!existingKeys.has(def.iconName)) {
+      merged.push(def);
+    }
+  }
+  return merged.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+}
+
 export function SiteProvider({ children }) {
   const { isAuthenticated } = useAuth();
   const [settings, setSettings] = useState(null);
@@ -38,7 +79,7 @@ export function SiteProvider({ children }) {
       setSettings(settingsRes.data || null);
       setProfile(profileRes.data?.profile || null);
       setActiveResume(profileRes.data?.activeResume || null);
-      setSocialLinks(profileRes.data?.socialLinks || []);
+      setSocialLinks(mergeSocialLinks(profileRes.data?.socialLinks || []));
       setNavigation(navRes.data || { header: [], footer: [], all: [] });
       setGlobalPage(globalRes.data || null);
     } catch (error) {

@@ -98,7 +98,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-4xl mx-auto text-center space-y-5"
+            className="max-w-5xl mx-auto text-center space-y-5"
           >
             {/* Single Clean Status Pill (eyebrow stays editable in Edit Mode) */}
             <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -150,7 +150,7 @@ export function HomePage() {
               <EditableProfileField
                 field="designation"
                 label="Professional Designation"
-                value={profile?.designation || 'Data & Full-Stack Engineering Professional'}
+                value={profile?.designation || 'Full-Stack & Data Engineer'}
               />
             </h1>
 

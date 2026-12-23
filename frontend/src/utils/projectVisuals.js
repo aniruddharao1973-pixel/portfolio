@@ -49,13 +49,13 @@ const PROJECT_THEME_MAP = {
       'linear-gradient(135deg, rgba(2,132,199,0.14) 0%, rgba(0,113,227,0.07) 50%, rgba(255,255,255,0.92) 100%)',
     domainLabel: 'Full-Stack CMS · 3D WebGL · Azure VM',
   },
-  'industrial-ai-ml-computer-vision-platform': {
+  'facteyes-analytics': {
     icon: BrainCircuit,
     accent: '#7C3AED',
     badgeClass: 'bg-violet-50 text-violet-700 border-violet-200/80',
     bannerStyle:
       'linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(59,130,246,0.07) 50%, rgba(255,255,255,0.92) 100%)',
-    domainLabel: 'Computer Vision · OCR · Predictive ML',
+    domainLabel: 'PCB · OCR · Predictive ML · Vision',
   },
 };
 

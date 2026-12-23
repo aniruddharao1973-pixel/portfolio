@@ -11,8 +11,8 @@ export function SectionHeader({
 }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[28px] bg-white/75 backdrop-blur-md border border-white/85 shadow-[0_14px_40px_-22px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.9)] px-6 sm:px-9 py-7 sm:py-9 space-y-4 ${
-        centered ? 'text-center max-w-3xl mx-auto' : 'max-w-4xl'
+      className={`relative overflow-hidden rounded-[28px] bg-white/75 backdrop-blur-md border border-white/85 shadow-[0_14px_40px_-22px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.9)] px-6 sm:px-10 py-7 sm:py-9 space-y-4 ${
+        centered ? 'text-center max-w-4xl mx-auto' : 'w-full'
       } ${className}`}
     >
       <div

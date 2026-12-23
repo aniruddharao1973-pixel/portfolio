@@ -3,6 +3,32 @@ import { bootstrapAdmin } from './bootstrapAdmin.js';
 
 export const GITHUB_USERNAME = 'aniruddharao1973-pixel';
 export const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
+export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/aniruddh-v-a1610ni';
+export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/itsaniruddh16/';
+
+export const VERIFIED_SOCIAL_LINKS = [
+  {
+    platform: 'GitHub',
+    label: 'GitHub',
+    url: GITHUB_PROFILE_URL,
+    iconName: 'github',
+    order: 1,
+  },
+  {
+    platform: 'LinkedIn',
+    label: 'LinkedIn',
+    url: LINKEDIN_PROFILE_URL,
+    iconName: 'linkedin',
+    order: 2,
+  },
+  {
+    platform: 'Instagram',
+    label: 'Instagram',
+    url: INSTAGRAM_PROFILE_URL,
+    iconName: 'instagram',
+    order: 3,
+  },
+];
 
 export const VERIFIED_SPECIALIZATIONS = [
   'Full-Stack Application Development',
@@ -380,74 +406,14 @@ export const VERIFIED_PROJECTS = [
     `.trim(),
   },
   {
-    slug: 'portofolio',
-    title: 'PORTOFOLIO',
-    subtitle: 'Dynamic Full-Stack Portfolio CMS with Interactive 3D Experience',
-    category: 'Full-Stack Web & 3D CMS',
+    slug: 'facteyes-analytics',
+    title: 'FACTEYES ANALYTICS',
+    subtitle:
+      'Industrial Analytics, Predictive ML & Multi-Service Computer Vision Platform',
+    category: 'Industrial Analytics & Vision',
     isFeatured: true,
     status: 'PUBLISHED',
     order: 5,
-    repositoryUrl: '',
-    liveUrl: '',
-    technologies: [
-      'React.js',
-      'JavaScript',
-      'Vite',
-      'Tailwind CSS',
-      'Three.js',
-      'React Three Fiber',
-      'React Three Drei',
-      'Framer Motion',
-      'Node.js',
-      'Express.js',
-      'REST APIs',
-      'PostgreSQL',
-      'Prisma ORM',
-      'JWT',
-      'Zod',
-      'Microsoft Azure VM',
-      'Nginx',
-      'PM2',
-      'Certbot',
-    ],
-    summary:
-      'A dynamic, database-driven full-stack portfolio CMS featuring an interactive 3D WebGL experience, inline content management, JWT-protected admin workflows, Zod-validated APIs, and production deployment on Microsoft Azure VM.',
-    caseStudy: `
-      <h3>System Overview</h3>
-      <p><strong>PORTOFOLIO</strong> is a complete full-stack content management system and personal engineering showcase. Every page section, project case study, technical skill matrix, and contact enquiry is stored in PostgreSQL and editable through a secure admin dashboard or inline CMS controls.</p>
-      <h3>Key Capabilities</h3>
-      <ul>
-        <li>Interactive 3D architectural viewport built with Three.js, React Three Fiber, and React Three Drei, paired with Framer Motion scroll interactions.</li>
-        <li>Full CMS admin dashboard with JWT authentication, revision tracking, draft/publish workflows, and Zod request validation.</li>
-        <li>Production cloud deployment on a Microsoft Azure VM managed with Nginx reverse proxy, PM2 process supervision, and Certbot SSL/TLS automation.</li>
-      </ul>
-    `.trim(),
-    architectureNotes: `
-      <h3>System Architecture</h3>
-      <ul>
-        <li><strong>Frontend &amp; 3D Layer:</strong> React.js, JavaScript, Vite, Tailwind CSS, Three.js, React Three Fiber, React Three Drei, and Framer Motion.</li>
-        <li><strong>Backend &amp; Security:</strong> Node.js and Express.js REST APIs with JWT cookie/token authentication and Zod input validation.</li>
-        <li><strong>Database &amp; Cloud Infrastructure:</strong> PostgreSQL and Prisma ORM hosted on Microsoft Azure VM with Nginx, PM2, and Certbot HTTPS certificates.</li>
-      </ul>
-    `.trim(),
-    technicalDocs: `
-      <h3>Technical Implementation Highlights</h3>
-      <ul>
-        <li>Modular Prisma schema covering pages, sections, content blocks, projects, skills, media assets, enquiries, and content revisions.</li>
-        <li>Strict Zod schema validation and HTML sanitization across all CMS mutation endpoints.</li>
-        <li>Automated TLS termination via Certbot and Nginx proxying traffic to PM2-managed Node.js processes on Microsoft Azure VM.</li>
-      </ul>
-    `.trim(),
-  },
-  {
-    slug: 'industrial-ai-ml-computer-vision-platform',
-    title: 'Industrial AI, Machine Learning & Computer Vision Platform',
-    subtitle:
-      'Predictive Analytics, Quality Inspection, Computer Vision, OCR, Facial Recognition & Real-Time Production Monitoring',
-    category: 'Industrial AI & Computer Vision',
-    isFeatured: true,
-    status: 'PUBLISHED',
-    order: 6,
     repositoryUrl: '',
     liveUrl: '',
     technologies: [
@@ -478,33 +444,33 @@ export const VERIFIED_PROJECTS = [
       'Server-Sent Events',
     ],
     summary:
-      'An industrial manufacturing platform combining predictive analytics, automated visual quality inspection, computer vision, OCR, facial recognition, local and cloud AI inference, and real-time production monitoring.',
+      'A multi-service industrial manufacturing analytics and computer vision platform combining a PM2-managed Node.js backend, a Python/Uvicorn predictive analytics service, and a FastAPI vision service for PCB inspection, button inspection, label detection & OCR, employee facial recognition, and real-time production monitoring.',
     caseStudy: `
       <h3>Platform Overview</h3>
-      <p>This <strong>Industrial AI, Machine Learning &amp; Computer Vision Platform</strong> brings together predictive tabular modeling, real-time visual inspection, optical character recognition, facial recognition, and live shop-floor telemetry into a unified engineering system.</p>
-      <h3>Core Capabilities</h3>
+      <p><strong>FactEyes Analytics</strong> is a multi-service industrial manufacturing intelligence platform engineered to automate visual quality inspection, workforce identity verification, predictive production analytics, and real-time shop-floor monitoring.</p>
+      <h3>Confirmed Industrial Modules</h3>
       <ul>
-        <li><strong>Predictive Analytics &amp; ML:</strong> Tabular modeling and statistical forecasting built with LightGBM, Scikit-learn, SciPy, Pandas, and NumPy.</li>
-        <li><strong>Computer Vision &amp; Quality Inspection:</strong> Real-time visual detection, image processing, OCR, and facial recognition using Ultralytics YOLO, OpenCV, PaddleOCR, Pillow, InsightFace, and ONNX Runtime.</li>
-        <li><strong>Applied AI &amp; Browser Inference:</strong> Hybrid AI capabilities integrating Ollama for local LLM execution, Sarvam AI, and TensorFlow.js for client-side inference.</li>
-        <li><strong>Real-Time Monitoring:</strong> Live production dashboards in React.js receiving continuous updates over Server-Sent Events (SSE).</li>
+        <li><strong>PCB &amp; Button Visual Inspection:</strong> Automated optical defect and component verification pipelines built with Ultralytics YOLO, OpenCV, Pillow, and ONNX Runtime.</li>
+        <li><strong>Label Detection &amp; OCR:</strong> High-accuracy industrial label localization and text extraction powered by PaddleOCR and OpenCV preprocessing.</li>
+        <li><strong>Employee Enrollment &amp; Recognition:</strong> Biometric enrollment and real-time facial recognition workflows powered by InsightFace and ONNX Runtime.</li>
+        <li><strong>Predictive Analytics &amp; Production Monitoring:</strong> Dedicated Python predictive service using LightGBM, Scikit-learn, SciPy, Pandas, and NumPy, paired with live React.js monitoring dashboards over Server-Sent Events (SSE).</li>
       </ul>
     `.trim(),
     architectureNotes: `
-      <h3>System Architecture</h3>
+      <h3>Multi-Service Architecture</h3>
       <ul>
-        <li><strong>Frontend &amp; Streaming:</strong> React.js and JavaScript interface consuming real-time Server-Sent Events (SSE) streams alongside TensorFlow.js browser inference.</li>
-        <li><strong>Hybrid Backend Services:</strong> Node.js and Express.js application services paired with Python and FastAPI microservices for AI/ML and computer vision inference.</li>
-        <li><strong>Multi-Database Persistence:</strong> PostgreSQL, MySQL, and SQLite integrated with Prisma for operational records, inspection logs, and model outputs.</li>
-        <li><strong>AI/ML Engine:</strong> Ultralytics YOLO, OpenCV, PaddleOCR, Pillow, InsightFace, ONNX Runtime, LightGBM, Scikit-learn, SciPy, Pandas, NumPy, Ollama, and Sarvam AI.</li>
+        <li><strong>Main Node.js Backend:</strong> Node.js and Express.js application server managed by PM2, serving REST APIs, coordinating service requests, and streaming live telemetry via Server-Sent Events (SSE).</li>
+        <li><strong>Python Predictive Service:</strong> Isolated Python/Uvicorn microservice executing tabular machine learning and statistical models (LightGBM, Scikit-learn, SciPy, Pandas, NumPy).</li>
+        <li><strong>Python Computer Vision Service:</strong> Dedicated FastAPI &amp; Uvicorn inference service running Ultralytics YOLO, OpenCV, PaddleOCR, Pillow, InsightFace, and ONNX Runtime.</li>
+        <li><strong>Frontend, AI &amp; Persistence:</strong> React.js interface with TensorFlow.js, multi-database support across PostgreSQL, MySQL, and SQLite via Prisma, plus Ollama and Sarvam AI integrations.</li>
       </ul>
     `.trim(),
     technicalDocs: `
       <h3>Technical Implementation Highlights</h3>
       <ul>
-        <li>Low-latency FastAPI inference endpoints executing ONNX Runtime, Ultralytics YOLO, PaddleOCR, and InsightFace models with OpenCV and Pillow preprocessing.</li>
-        <li>Predictive modeling pipelines structured with Pandas, NumPy, SciPy, Scikit-learn, and LightGBM.</li>
-        <li>Server-Sent Events (SSE) push architecture streaming live inspection results and production status directly to the React.js dashboard.</li>
+        <li>Clean process isolation across the PM2-managed Node.js core and dedicated Python virtual environments for predictive ML and FastAPI computer vision inference.</li>
+        <li>Real-time push updates to the React.js dashboard using Server-Sent Events (SSE) for immediate inspection feedback and shop-floor visibility.</li>
+        <li>Cross-database persistence strategy using Prisma alongside PostgreSQL, MySQL, and SQLite for operational records, inspection logs, and model outputs.</li>
       </ul>
     `.trim(),
   },
@@ -519,24 +485,25 @@ export async function syncPortfolioContent() {
   await prisma.siteSettings.upsert({
     where: { siteKey: 'default' },
     update: {
-      siteTitle: 'Full-Stack, Android & Applied AI Engineering Portfolio',
-      designation: 'Full-Stack, Android & Applied AI Engineer',
+      siteTitle: 'Aniruddha Rao — Full-Stack & Data Engineer',
+      personalName: 'Aniruddha Rao',
+      designation: 'Full-Stack & Data Engineer',
       githubUsername: GITHUB_USERNAME,
       metaDescription:
-        'Full-stack engineering portfolio showcasing web applications, native Android development, enterprise CRM systems, database architecture, cloud deployment, AI/ML, and industrial computer vision.',
+        'Engineering portfolio of Aniruddha Rao showcasing full-stack web applications, data engineering, enterprise CRM systems, database architecture, cloud deployment, and industrial computer vision.',
       footerSummary:
-        'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Android, Microsoft Azure VM, and Industrial AI & Computer Vision.',
+        'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Data Engineering, Microsoft Azure VM, and Industrial Computer Vision.',
     },
     create: {
       siteKey: 'default',
-      siteTitle: 'Full-Stack, Android & Industrial AI Engineering Portfolio',
+      siteTitle: 'Aniruddha Rao — Full-Stack & Data Engineer',
       metaDescription:
-        'Full-stack engineering portfolio showcasing web applications, native Android development, enterprise CRM systems, database architecture, cloud deployment, AI/ML, and industrial computer vision.',
-      personalName: '',
-      designation: 'Full-Stack, Android & Applied AI Engineer',
+        'Engineering portfolio of Aniruddha Rao showcasing full-stack web applications, data engineering, enterprise CRM systems, database architecture, cloud deployment, and industrial computer vision.',
+      personalName: 'Aniruddha Rao',
+      designation: 'Full-Stack & Data Engineer',
       copyrightText: 'All rights reserved.',
       footerSummary:
-        'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Android, Microsoft Azure VM, and Industrial AI & Computer Vision.',
+        'Dynamic full-stack engineering portfolio spanning React.js, Node.js, PostgreSQL, Data Engineering, Microsoft Azure VM, and Industrial Computer Vision.',
       contactEmail: '',
       contactLocation: '',
       githubUsername: GITHUB_USERNAME,
@@ -569,25 +536,26 @@ export async function syncPortfolioContent() {
   await prisma.personalInformation.upsert({
     where: { profileKey: 'primary' },
     update: {
-      designation: 'Full-Stack, Android & Applied AI Engineer',
-      headline: 'Full-Stack, Android & Applied AI Engineer',
-      availabilityStatus: 'Open to Full-Stack & Applied AI Roles',
+      fullName: 'Aniruddha Rao',
+      designation: 'Full-Stack & Data Engineer',
+      headline: 'Full-Stack & Data Engineer',
+      availabilityStatus: 'Open to Full-Stack & Data Engineering Roles',
       specializations: VERIFIED_SPECIALIZATIONS,
       shortBio:
-        'Engineering full-stack web applications, native Android apps, enterprise CRM and workflow platforms, relational database architectures, cloud deployments, and industrial AI & computer vision systems.',
+        'Engineering full-stack web applications, data engineering workflows, enterprise CRM and operations platforms, relational database architectures, cloud deployments, and industrial computer vision systems.',
       longBio:
-        'Hands-on engineering experience spanning Full-Stack Application Development, Enterprise CRM & Workflow Systems, Android Mobile Development, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial AI, Machine Learning & Computer Vision.',
+        'Hands-on engineering experience spanning Full-Stack Application Development, Data Engineering, Enterprise CRM & Workflow Systems, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial Machine Learning & Computer Vision.',
     },
     create: {
       profileKey: 'primary',
-      fullName: '',
-      designation: 'Full-Stack, Android & Applied AI Engineer',
-      headline: 'Full-Stack, Android & Applied AI Engineer',
+      fullName: 'Aniruddha Rao',
+      designation: 'Full-Stack & Data Engineer',
+      headline: 'Full-Stack & Data Engineer',
       shortBio:
-        'Engineering full-stack web applications, native Android apps, enterprise CRM and workflow platforms, relational database architectures, cloud deployments, and industrial AI & computer vision systems.',
+        'Engineering full-stack web applications, data engineering workflows, enterprise CRM and operations platforms, relational database architectures, cloud deployments, and industrial computer vision systems.',
       longBio:
-        'Hands-on engineering experience spanning Full-Stack Application Development, Enterprise CRM & Workflow Systems, Android Mobile Development, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial AI, Machine Learning & Computer Vision.',
-      availabilityStatus: 'Open to Full-Stack & Applied AI Roles',
+        'Hands-on engineering experience spanning Full-Stack Application Development, Data Engineering, Enterprise CRM & Workflow Systems, Database Architecture with PostgreSQL & Prisma ORM, Cloud Deployment on Microsoft Azure VM, and Industrial Machine Learning & Computer Vision.',
+      availabilityStatus: 'Open to Full-Stack & Data Engineering Roles',
       isAvailable: true,
       location: '',
       email: '',
@@ -596,38 +564,41 @@ export async function syncPortfolioContent() {
     },
   });
 
-  // 3. Upsert GitHub SocialLink with verified URL
-  const existingGithub = await prisma.socialLink.findFirst({
-    where: {
-      OR: [
-        { platform: { equals: 'GitHub', mode: 'insensitive' } },
-        { iconName: { equals: 'github', mode: 'insensitive' } },
-      ],
-    },
-  });
+  // 3. Upsert verified SocialLinks (GitHub, LinkedIn, Instagram)
+  for (const social of VERIFIED_SOCIAL_LINKS) {
+    const existingSocial = await prisma.socialLink.findFirst({
+      where: {
+        OR: [
+          { platform: { equals: social.platform, mode: 'insensitive' } },
+          { iconName: { equals: social.iconName, mode: 'insensitive' } },
+        ],
+      },
+    });
 
-  if (existingGithub) {
-    await prisma.socialLink.update({
-      where: { id: existingGithub.id },
-      data: {
-        platform: 'GitHub',
-        label: 'GitHub',
-        url: GITHUB_PROFILE_URL,
-        iconName: 'github',
-        isVisible: true,
-      },
-    });
-  } else {
-    await prisma.socialLink.create({
-      data: {
-        platform: 'GitHub',
-        label: 'GitHub',
-        url: GITHUB_PROFILE_URL,
-        iconName: 'github',
-        isVisible: true,
-        order: 1,
-      },
-    });
+    if (existingSocial) {
+      await prisma.socialLink.update({
+        where: { id: existingSocial.id },
+        data: {
+          platform: social.platform,
+          label: social.label,
+          url: social.url,
+          iconName: social.iconName,
+          isVisible: true,
+          order: social.order,
+        },
+      });
+    } else {
+      await prisma.socialLink.create({
+        data: {
+          platform: social.platform,
+          label: social.label,
+          url: social.url,
+          iconName: social.iconName,
+          isVisible: true,
+          order: social.order,
+        },
+      });
+    }
   }
 
   // 4. Replace SkillCategories & Skills with the consolidated 8 verified categories
@@ -690,7 +661,15 @@ export async function syncPortfolioContent() {
     }
   }
 
-  // 5. Upsert the 6 verified Projects
+  // 5. Remove legacy/excluded project slugs, then upsert the 5 verified Projects
+  await prisma.project.deleteMany({
+    where: {
+      slug: {
+        in: ['industrial-ai-ml-computer-vision-platform', 'portofolio'],
+      },
+    },
+  });
+
   for (const proj of VERIFIED_PROJECTS) {
     const existing = await prisma.project.findUnique({ where: { slug: proj.slug } });
     const saved = await prisma.project.upsert({
@@ -745,21 +724,33 @@ export async function syncPortfolioContent() {
     });
   }
 
-  // 6. Update CMS copy blocks on home/skills/projects pages to reflect verified experience accurately
+  // 6. Update CMS copy blocks on global/home/skills/projects pages to reflect verified experience accurately
   const blockUpdates = [
+    {
+      pageSlug: 'global',
+      sectionKey: 'header',
+      blockKey: 'brand_mark',
+      content: 'Aniruddha Rao',
+    },
+    {
+      pageSlug: 'global',
+      sectionKey: 'header',
+      blockKey: 'brand_subtitle',
+      content: 'Full-Stack & Data',
+    },
     {
       pageSlug: 'home',
       sectionKey: 'hero',
       blockKey: 'intro_lead',
       content:
-        'Building full-stack web applications, native Android apps, enterprise CRM and workflow platforms, scalable PostgreSQL architectures, cloud deployments, and industrial AI & computer vision systems.',
+        'Building full-stack web applications, data engineering workflows, enterprise CRM and operations platforms, scalable PostgreSQL architectures, cloud deployments, and industrial computer vision systems.',
     },
     {
       pageSlug: 'home',
       sectionKey: 'specializations',
       blockKey: 'section_description',
       content:
-        'Combining full-stack web engineering, native Android development, relational database architecture, cloud infrastructure, and applied AI & computer vision.',
+        'Combining full-stack software engineering, data engineering, relational database architecture, cloud infrastructure, and industrial machine learning & computer vision.',
     },
     {
       pageSlug: 'projects',
